@@ -13,6 +13,14 @@
 
 ## History
 
+### Correct privacy explanation for live text chat — 2026-09-28
+
+- Fixed the Settings privacy dialog, which incorrectly said replies were simulated and the backend was disconnected. It now explains that sent text and relevant recent conversation context go to the configured AI backend, while conversations and preferences remain stored locally and provider keys stay server-side.
+- Clarified that the native app retains an unsent message for retry when the service is unavailable. Updated the local HTML demo's privacy dialog and disclosure to state its actual backend-first behavior and local example-reply fallback.
+- Affected areas: Settings privacy copy, HTML demo privacy copy, and this commit log. No chat transport or stored-data behavior changed. The HTML demo is outside the Main App Git repository and is updated locally.
+- Validation: TypeScript and HTML inline-script syntax checks passed. Live backend operation and phone/browser presentation remain for user verification.
+- Branch: `updates-2`, for a new `Updates` PR; main remains unchanged.
+
 ### Add Coming Soon page with Home and Daily navigation — 2026-09-27
 
 - Added `src/app/Screens/coming-soon.tsx` with the matching HTML page's introduction and three feature cards: photo/camera/voice-note messages, realtime voice/spoken replies/style/speed/autoplay, and reminders/saved reflections/guided prayer.

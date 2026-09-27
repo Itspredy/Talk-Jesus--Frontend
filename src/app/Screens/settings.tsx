@@ -218,7 +218,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Privacy & AI transparency",
-              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). This development preview uses simulated replies. The live backend is not connected yet. After connection, only your text and relevant conversation context are sent to the configured backend; provider keys stay on the server. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
+              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. If the service is unavailable, your message remains available to retry. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
             })
           }
         >
