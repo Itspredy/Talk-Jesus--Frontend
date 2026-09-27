@@ -11,6 +11,11 @@
 
 ## History
 
+### Require reading the commit log before GitHub commits — 2026-09-27
+
+- Added an explicit instruction in `Agents/AGENTS.md` to read this file before committing or pushing to GitHub and update the history in the same commit.
+- Validation: documentation-only change; no app code changed.
+
 ### Add commit log and contribution workflow rules — 2026-09-27
 
 - Added this log and repository instructions for future commits.
