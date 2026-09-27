@@ -1,0 +1,315 @@
+import { useState, type ReactNode } from "react";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
+import { PreferenceToggle } from "@/components/settings-controls";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Avatar, BottomNav, Button, Copy, Icon } from "@/components/ui";
+import { WebStatus } from "@/components/web-status";
+import { SettingsTheme } from "@/components/settings-theme";
+import { colors, fonts } from "@/components/theme";
+import { useFeedback } from "@/components/feedback";
+import { clearLocalData, commit, useAppStore } from "@/state/app-store";
+import type { Settings as Preferences } from "@/state/model";
+
+function Row({
+  icon,
+  title,
+  detail,
+  children,
+  onPress,
+}: {
+  icon: Parameters<typeof Icon>[0]["name"];
+  title: string;
+  detail?: string;
+  children?: ReactNode;
+  onPress?: () => void;
+}) {
+  const content = (
+    <>
+      <Icon name={icon} size={18} color="#6f6258" />
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Copy style={{ fontFamily: fonts.bold, fontSize: 13 }}>{title}</Copy>
+        {detail && (
+          <Copy style={{ fontSize: 10, color: "#887b71", marginTop: 3 }}>
+            {detail}
+          </Copy>
+        )}
+      </View>
+      {children}
+    </>
+  );
+  return onPress ? (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      onPress={onPress}
+      style={s.row}
+    >
+      {content}
+    </Pressable>
+  ) : (
+    <View style={s.row}>{content}</View>
+  );
+}
+export default function Settings() {
+  const { data, error } = useAppStore();
+  const { toast, show } = useFeedback();
+  const inset = useSafeAreaInsets();
+  const [time, setTime] = useState(data.settings.reminderTime);
+  async function change(update: Partial<Preferences>, reminder = false) {
+    try {
+      await commit((current) => ({
+        ...current,
+        settings: { ...current.settings, ...update },
+      }));
+      toast(
+        reminder
+          ? "Reminder preview saved · notifications are coming soon"
+          : "Preference saved",
+      );
+    } catch {
+      toast("Your preference could not be saved. Please try again.");
+    }
+  }
+  function saveTime() {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+      setTime(data.settings.reminderTime);
+      toast("Enter a time as HH:MM, for example 08:00.");
+      return;
+    }
+    void change({ reminderTime: time }, true);
+  }
+  return (
+    <View nativeID="ttj-settings" style={s.screen}>
+      <SettingsTheme />
+      <WebStatus />
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{
+          paddingHorizontal: 18,
+          paddingTop: 4,
+          paddingBottom: 110 + inset.bottom,
+        }}
+      >
+        <Copy accessibilityRole="header" style={s.title}>
+          Settings
+        </Copy>
+        <View
+          style={{
+            flexDirection: "row",
+            gap: 14,
+            alignItems: "center",
+            marginBottom: 18,
+          }}
+        >
+          <Avatar size={68} />
+          <View>
+            <Copy
+              style={{
+                fontFamily: fonts.serif,
+                fontSize: 22,
+                fontWeight: "bold",
+              }}
+            >
+              Kunal
+            </Copy>
+            <Copy style={{ color: "#7f7167", fontSize: 12, marginTop: 4 }}>
+              Your private reflection space
+            </Copy>
+          </View>
+        </View>
+        <LinearGradient
+          colors={["#477eaf", "#84b5da"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={s.banner}
+        >
+          <Copy style={{ fontFamily: fonts.bold, fontSize: 16, color: "#fff" }}>
+            Private by design
+          </Copy>
+          <Copy
+            style={{
+              fontSize: 11,
+              color: "#fff",
+              opacity: 0.9,
+              marginTop: 4,
+            }}
+          >
+            No account for the MVP. Conversations stay local unless you send a
+            message through your configured AI backend.
+          </Copy>
+        </LinearGradient>
+        <Copy style={s.label}>VOICE & AUDIO</Copy>
+        <Row
+          icon="activity"
+          title="Jesus voice"
+          detail="Spoken replies · coming soon"
+          onPress={() => toast("Spoken replies are coming soon")}
+        >
+          <Copy style={s.comingSoon}>Coming Soon</Copy>
+        </Row>
+        <Row
+          icon="sliders"
+          title="Voice speed"
+          detail="Coming soon"
+          onPress={() => toast("Spoken replies are coming soon")}
+        >
+          <Copy style={s.comingSoon}>Coming Soon</Copy>
+        </Row>
+        <Row
+          icon="volume-2"
+          title="Auto-play responses"
+          detail="Spoken replies · coming soon"
+          onPress={() => toast("Spoken replies are coming soon")}
+        >
+          <Copy style={s.comingSoon}>Coming Soon</Copy>
+        </Row>
+        <Copy style={s.label}>NOTIFICATIONS</Copy>
+        <Row icon="bell" title="Daily reminder" detail="Preview · coming soon">
+          <PreferenceToggle
+            label="Daily reminder"
+            value={data.settings.reminder}
+            onChange={(value) => void change({ reminder: value }, true)}
+            testID="daily-reminder"
+          />
+        </Row>
+        <Row icon="clock" title="Reminder time">
+          <TextInput
+            accessibilityLabel="Reminder time"
+            value={time}
+            onChangeText={setTime}
+            onBlur={saveTime}
+            onSubmitEditing={saveTime}
+            placeholder="08:00"
+            maxLength={5}
+            keyboardType="numbers-and-punctuation"
+            style={{
+              width: 76,
+              textAlign: "center",
+              padding: 8,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+              fontFamily: fonts.body,
+              color: colors.ink,
+            }}
+          />
+        </Row>
+        <Copy style={s.label}>ABOUT & PRIVACY</Copy>
+        <Row
+          icon="star"
+          title="Replay introduction"
+          detail="View the first-run experience"
+          onPress={() => router.push("/Screens/onboarding")}
+        >
+          <Icon name="chevron-right" size={17} />
+        </Row>
+        <Row
+          icon="shield"
+          title="Privacy & AI transparency"
+          detail="How your data is handled"
+          onPress={() =>
+            show({
+              title: "Privacy & AI transparency",
+              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). This development preview uses simulated replies. The live backend is not connected yet. After connection, only your text and relevant conversation context are sent to the configured backend; provider keys stay on the server. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
+            })
+          }
+        >
+          <Icon name="chevron-right" size={17} />
+        </Row>
+        <Row icon="info" title="App version" detail="Expo app preview">
+          <Copy style={{ fontSize: 12 }}>1.0.0</Copy>
+        </Row>
+        <Button
+          secondary
+          icon="trash-2"
+          style={{ marginTop: 18 }}
+          textStyle={{ color: "#b13b34" }}
+          onPress={() =>
+            show({
+              title: "Clear local conversations?",
+              text: "This removes conversations, drafts, saved responses and verse, and resets preferences on this device. It does not affect any account or cloud data. This cannot be undone.",
+              confirm: {
+                label: "Clear now",
+                run: () => {
+                  void clearLocalData()
+                    .then(() => {
+                      setTime("08:00");
+                      toast("Local data cleared");
+                    })
+                    .catch(() =>
+                      toast("Data could not be cleared. Please try again."),
+                    );
+                },
+              },
+            })
+          }
+        >
+          Clear local conversations
+        </Button>
+        {error && (
+          <Copy
+            accessibilityRole="alert"
+            style={{ color: "#a8443d", marginTop: 10 }}
+          >
+            {error}
+          </Copy>
+        )}
+        <Copy
+          style={{
+            fontSize: 11,
+            lineHeight: 16.5,
+            color: "#71645b",
+            marginTop: 18,
+            padding: 13,
+            borderLeftWidth: 3,
+            borderLeftColor: colors.gold,
+            backgroundColor: "#f2ece2",
+          }}
+        >
+          Responses are AI-generated and inspired by Biblical teachings. They
+          are not literal messages from Jesus and should not replace medical,
+          legal, mental-health, or other professional support.
+        </Copy>
+      </ScrollView>
+      <BottomNav />
+    </View>
+  );
+}
+const s = StyleSheet.create({
+  comingSoon: { fontSize: 10, color: "#887b71" },
+  screen: { flex: 1, backgroundColor: colors.plain },
+  title: {
+    fontFamily: fonts.display,
+    fontSize: 34,
+    marginTop: 4,
+    marginBottom: 18,
+  },
+  banner: {
+    borderRadius: 16,
+    padding: 15,
+  },
+  label: {
+    fontFamily: fonts.bold,
+    fontSize: 10,
+    color: "#8c796a",
+    marginTop: 20,
+    marginBottom: 8,
+  },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 11,
+    minHeight: 52,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderColor: colors.line,
+  },
+});

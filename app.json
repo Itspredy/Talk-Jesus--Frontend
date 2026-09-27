@@ -1,14 +1,18 @@
 {
   "expo": {
-    "name": "Haven",
-    "slug": "Haven",
+    "name": "Talk to Jesus",
+    "slug": "talk-to-jesus",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "haven",
-    "userInterfaceStyle": "automatic",
+    "icon": "./assets/app/jesus-avatar-01-golden.png",
+    "scheme": "talk-to-jesus",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.Talkjesus.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,22 +25,36 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/app/jesus-avatar-01-golden.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#fffaf0",
+          "image": "./assets/app/jesus-avatar-01-golden.png",
+          "imageWidth": 96
         }
-      ]
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-web-browser",
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3deba4cc-8183-4111-bbae-a1fd6fa6b623"
+      }
     }
   }
 }

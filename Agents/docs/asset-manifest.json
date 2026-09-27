@@ -1,0 +1,57 @@
+{
+  "assets": [
+    {
+      "source": "../Assets/App/jesus-sunrise.png",
+      "bundled": "assets/app/jesus-sunrise.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "cce291eba029f837d7c98a45b54c87164a525e92edb0261a0a7afd7a206db693",
+      "purpose": "Onboarding, Home, Chat backgrounds; Daily hero; Settings profile",
+      "derived": false
+    },
+    {
+      "source": "../Assets/App/jesus-avatar-01-golden.png",
+      "bundled": "assets/app/jesus-avatar-01-golden.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ae0b6f55574ecc13df53ef5a22f234587898114c9fc8361faa269dd3bc3c344a",
+      "purpose": "Chat/history avatar and provisional app icon/splash/favicon",
+      "derived": false
+    },
+    {
+      "source": "../Assets/App/paper-chat-card-v1.png",
+      "bundled": "assets/app/paper-chat-card-v1.png",
+      "width": 1511,
+      "height": 1041,
+      "sha256": "d16a9554d06c1f3a4839f9de6128bdcc1b7dc269a7c1974041aaabf3eef64b85",
+      "purpose": "Assistant paper message cards",
+      "derived": false
+    },
+    {
+      "source": "../Assets/App/paper-chat-card-blue-v1.png",
+      "bundled": "assets/app/paper-chat-card-blue-v1.png",
+      "width": 1511,
+      "height": 1041,
+      "sha256": "0a726bf4a7bacbd5661790a0ca198bd6cf2c50c205b3154adbfbf6532a7e5a9e",
+      "purpose": "User paper message cards",
+      "derived": false
+    },
+    {
+      "source": "../Assets/App/paper-suggestion-card-cream-v2-compact.png",
+      "bundled": "assets/app/paper-suggestion-card-cream-v2-compact.png",
+      "width": 1280,
+      "height": 799,
+      "sha256": "a9567bb219398ee63d8f822527797338204f4410f64d15c3d78e87dca7c4bec7",
+      "purpose": "Quick reply suggestion cards",
+      "derived": false
+    }
+  ],
+  "fonts": [
+    "DMSans_400Regular",
+    "DMSans_500Medium",
+    "DMSans_700Bold",
+    "LibreCaslonDisplay_400Regular"
+  ],
+  "systemFont": "Georgia (iOS/browser availability must be checked)",
+  "notes": "Approved raster originals are unchanged. Fonts bundle through Expo Google Fonts packages. Provisional app icon needs owner approval and signed-build validation. No Imagegen assets were needed."
+}

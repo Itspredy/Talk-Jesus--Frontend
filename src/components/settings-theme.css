@@ -1,0 +1,19 @@
+#ttj-settings {
+  --expo-ui-background: #fbf8f2;
+  --expo-ui-foreground: #2e2119;
+  --expo-ui-gray-200: #e5ddd2;
+  --expo-ui-gray-300: #d6cbbc;
+  --expo-ui-gray-500: #887b70;
+  --expo-ui-gray-900: #2e2119;
+}
+#ttj-settings select {
+  background: transparent;
+  color: #6d6259;
+  font-family: DMSans_400Regular, sans-serif;
+  font-size: 12px;
+  height: 34px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align-last: right;
+  box-shadow: none;
+}
