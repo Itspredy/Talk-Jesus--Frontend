@@ -185,6 +185,9 @@ export default function Daily() {
               </View>
             ))}
           </View>
+          <Button onPress={() => router.push("/Screens/coming-soon")}>
+            {"Explore what's coming"}
+          </Button>
         </View>
       </ScrollView>
       <BottomNav />

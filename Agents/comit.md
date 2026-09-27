@@ -13,6 +13,15 @@
 
 ## History
 
+### Add Coming Soon page with Home and Daily navigation — 2026-09-27
+
+- Added `src/app/Screens/coming-soon.tsx` with the matching HTML page's introduction and three feature cards: photo/camera/voice-note messages, realtime voice/spoken replies/style/speed/autoplay, and reminders/saved reflections/guided prayer.
+- Added Coming Soon to the Home menu and Explore what's coming to Daily. The new screen includes Back to home, Keep talking, and the existing bottom navigation, with scroll clearance for device safe areas.
+- Preserved the existing text-only feature gates; this informational page does not activate planned capabilities. No dependencies or saved-data changes.
+- The matching HTML page and its entry points were added locally in `../Extras/html/talk-to-jesus-mvp.html` during the preceding step. That file is outside this repository and is not included in the frontend commit or PR.
+- Validation: TypeScript passed after refreshing Expo's ignored generated route types; ESLint passed for `src`. Fixed JSX apostrophe lint errors in the new headings/button. Existing full-repository ESLint errors in `scripts/asset-manifest.cjs` and `scripts/reference-server.cjs` concern `__dirname` and are outside this change. Phone/browser appearance and runtime navigation remain for user verification.
+- Dedicated branch: `codex/coming-soon-page`; new PR requested by the owner. Merging remains with the owner.
+
 ### Require complete summaries for every commit and PR — 2026-09-27
 
 - Updated `Agents/comit.md` to require concrete change, fix, behavior, affected-area, and validation summaries for all commits and PRs.

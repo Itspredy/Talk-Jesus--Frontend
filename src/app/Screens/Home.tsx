@@ -60,6 +60,11 @@ export default function Home() {
                   icon: "settings",
                   run: () => router.push("/Screens/settings"),
                 },
+                {
+                  label: "Coming Soon",
+                  icon: "sun",
+                  run: () => router.push("/Screens/coming-soon"),
+                },
               ],
             })
           }
