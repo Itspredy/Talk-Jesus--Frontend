@@ -12,6 +12,13 @@
 
 ## History
 
+### Remove hardcoded personal name and require app/demo parity — 2026-09-27
+
+- Removed Kunal from Home, Settings, and the initial chat greeting in both the app and HTML demo; used matching neutral copy.
+- Added a root AGENTS.md rule to maintain matching features, copy, main layouts, and interactions in both versions.
+- The HTML demo was updated locally outside the Main App Git repository. Existing saved conversations are preserved.
+- Validation: TypeScript and HTML inline-script syntax checks passed; phone/browser appearance remains for user verification.
+
 ### Route all changes through the Updates PR — 2026-09-27
 
 - Replaced the direct-to-main rule with a branch and PR workflow in both AGENTS.md files and this log.

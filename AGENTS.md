@@ -1,5 +1,6 @@
 # Repository workflow
 
+- Maintain `Main App` and `../Extras/html/talk-to-jesus-mvp.html` in parallel as matching versions of the same product. When changing features, user-facing copy, main layouts, or interactions, update both in the same task so they stay aligned. Preserve platform-specific safe areas and native behavior; disclose any feature that cannot match rather than silently allowing differences. The HTML lives outside this Git repository, so edit it locally and report that boundary when committing app changes.
 - Follow the commit and pull request rules in `Agents/comit.md` for all work in this repository.
 - Update `Agents/comit.md` in every commit with a concise summary of the changes and validation performed.
 - Commit and push changes to a working branch through a pull request; never push changes directly to `main` or `master`. The current update branch is `updates`, with a pull request titled `Updates`.

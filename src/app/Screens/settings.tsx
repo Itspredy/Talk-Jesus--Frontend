@@ -119,7 +119,7 @@ export default function Settings() {
                 fontWeight: "bold",
               }}
             >
-              Kunal
+              Your space
             </Copy>
             <Copy style={{ color: "#7f7167", fontSize: 12, marginTop: 4 }}>
               Your private reflection space
