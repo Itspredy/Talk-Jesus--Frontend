@@ -65,7 +65,7 @@ export function newConversation(): Conversation {
       {
         id: newId(),
         sender: "jesus",
-        text: "Peace be with you, Kunal. I'm glad you're here. What's on your heart today?",
+        text: "Peace be with you. I'm glad you're here. What's on your heart today?",
         createdAt: time,
       },
     ],

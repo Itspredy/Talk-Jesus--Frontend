@@ -78,7 +78,7 @@ export default function Home() {
         }}
       >
         <Copy style={{ color: "#7a5c38", fontFamily: fonts.bold }}>
-          Good morning, Kunal
+          Good morning
         </Copy>
         <Copy
           accessibilityRole="header"
