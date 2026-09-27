@@ -37,6 +37,7 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - Before making commits or pushing to GitHub, read `comit.md` in this directory and follow its commit and pull request rules. Update its history in the same commit with a summary of the changes and validation performed.
+- Push all changes through a working branch and PR, never directly to `main` or `master`. Add small commits to the open PR titled `Updates`; create a separate feature branch and PR for major updates. Leave merging to the user.
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md

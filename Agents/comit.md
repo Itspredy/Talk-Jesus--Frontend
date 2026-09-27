@@ -5,11 +5,18 @@
 - Update this file whenever making a commit, in the same commit as the changes. Add the newest entry first.
 - Each entry must include the commit title, a short summary, and the validation performed. Include a commit hash or PR link when already available; use the exact title for the current commit because its hash does not exist yet.
 - Major updates (new features, substantial redesigns, architecture changes, or broad refactors): create a dedicated feature branch and a new PR with a clear summary and validation notes. Leave merging to the user unless explicitly instructed otherwise.
-- Small changes (focused fixes, spacing adjustments, text edits, or documentation): make a small, focused commit on the existing working branch without requiring a new PR. Preserve remote history and never force-push.
+- All changes must be committed and pushed to a working branch through a PR. Never push directly to `main` or `master`, and never force-push. Leave merging to the user unless explicitly instructed otherwise.
+- Small changes (focused fixes, spacing adjustments, text edits, or documentation): add small, focused commits to the open PR titled `Updates` on the `updates` branch. If that PR is merged or closed, start a fresh branch from current main (use `updates-2`, `updates-3`, etc. if needed) and open a new PR titled `Updates`.
 - Describe the actual updates in commit messages. Exclude secrets, local environment files, dependencies, and generated builds.
 - Respect the user's verification preference: check syntax as appropriate; the user checks phone appearance and reports errors.
 
 ## History
+
+### Route all changes through the Updates PR — 2026-09-27
+
+- Replaced the direct-to-main rule with a branch and PR workflow in both AGENTS.md files and this log.
+- Small changes go into the open `Updates` PR; major updates get their own feature branch and PR. Merging remains with the user.
+- Validation: documentation-only change; no app code changed.
 
 ### Require reading the commit log before GitHub commits — 2026-09-27
 
