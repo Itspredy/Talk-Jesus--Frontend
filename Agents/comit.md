@@ -3,7 +3,8 @@
 ## Rules
 
 - Update this file whenever making a commit, in the same commit as the changes. Add the newest entry first.
-- Each entry must include the commit title, a short summary, and the validation performed. Include a commit hash or PR link when already available; use the exact title for the current commit because its hash does not exist yet.
+- Every commit and PR must have a complete, concrete summary in this log: what was added or updated, what was fixed, the resulting behavior, affected screens/files, and validation performed or still pending. Include commit hashes and PR links when available; use the exact title for the current commit because its hash does not exist yet. Scale detail to the change, but never use a generic summary such as "Updates" without explaining the work.
+- Keep the GitHub PR description current whenever adding commits. Summarize all changes in that PR, including fixes and validation, so reviewers can understand the complete result. Commit message bodies must also describe the actual changes. When explicitly authorized to merge, use a descriptive merge summary instead of only the default "Merge pull request" text.
 - Major updates (new features, substantial redesigns, architecture changes, or broad refactors): create a dedicated feature branch and a new PR with a clear summary and validation notes. Leave merging to the user unless explicitly instructed otherwise.
 - All changes must be committed and pushed to a working branch through a PR. Never push directly to `main` or `master`, and never force-push. Leave merging to the user unless explicitly instructed otherwise.
 - Small changes (focused fixes, spacing adjustments, text edits, or documentation): add small, focused commits to the open PR titled `Updates` on the `updates` branch. If that PR is merged or closed, start a fresh branch from current main (use `updates-2`, `updates-3`, etc. if needed) and open a new PR titled `Updates`.
@@ -11,6 +12,13 @@
 - Respect the user's verification preference: check syntax as appropriate; the user checks phone appearance and reports errors.
 
 ## History
+
+### Require complete summaries for every commit and PR — 2026-09-27
+
+- Updated `Agents/comit.md` to require concrete change, fix, behavior, affected-area, and validation summaries for all commits and PRs.
+- Required PR descriptions to stay current as commits are added, and descriptive merge summaries when merging is explicitly authorized.
+- Expanded [PR #1 — Updates](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/1) to describe its complete changes: branch/PR workflow rules, neutral Home/Settings/chat copy, app/demo parity instructions, and these summary rules.
+- Validation: documentation-only change; no app code changed. Previously recorded TypeScript and HTML syntax checks cover the name-removal commit; phone/browser appearance remains for user verification.
 
 ### Remove hardcoded personal name and require app/demo parity — 2026-09-27
 
