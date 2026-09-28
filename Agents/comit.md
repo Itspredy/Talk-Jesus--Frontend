@@ -13,6 +13,14 @@
 
 ## History
 
+### Remove onboarding paywall and require choice before Continue — 2026-09-28
+
+- Archived the original native screen 17 membership JSX and informational actions in `docs/archive/onboarding-screen-17-membership.md`, then removed the paywall from the active Expo onboarding. Screen 16 now finishes into Home without a subscription, and progress shows 16 screens.
+- Restored saved drafts from the removed paywall to the final benefit screen, removed the unused membership selection from new draft state, and kept Save my starting path and Start again on the plan screen.
+- Continue now waits for a selected answer on every choice screen, including gender and age. Prefer not to say counts as a selection; the existing Skip for now actions remain available. The HTML reference and unrelated uncommitted app edits remain unchanged.
+- Validation: TypeScript and Expo lint passed; nine model and onboarding-flow tests passed, including removed-paywall resume. Phone appearance and interaction remain for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused flow change. Merging remains with the owner.
+
 ### Match onboarding screen 16 benefit layout to HTML reference — 2026-09-28
 
 - Matched the native benefit screen to the supplied HTML reference with centered heading and intro, larger avatar and paper conversation bubbles, and three benefit rows with 48 px colored icon tiles, correct icon colors, chat dots, separators, typography, and spacing.

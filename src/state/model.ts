@@ -45,14 +45,12 @@ export type OnboardingDraft = {
   step: number;
   answers: OnboardingAnswers;
   plan: OnboardingPlan | null;
-  membership: "monthly" | "yearly";
   benefitSeen: boolean;
 };
 export const initialOnboardingDraft = (): OnboardingDraft => ({
   step: 0,
   answers: {},
   plan: null,
-  membership: "monthly",
   benefitSeen: false,
 });
 export type AppData = {
@@ -115,13 +113,14 @@ export function restoreData(raw: string): AppData {
   const draft = data.onboardingDraft;
   data.onboardingDraft = {
     step: Number.isInteger(draft?.step)
-      ? Math.max(0, Math.min(15, draft.step))
+      ? Math.max(0, Math.min(14, draft.step))
       : 0,
     answers:
       draft?.answers && typeof draft.answers === "object" ? draft.answers : {},
     plan: draft?.plan && typeof draft.plan === "object" ? draft.plan : null,
-    membership: draft?.membership === "yearly" ? "yearly" : "monthly",
-    benefitSeen: draft?.benefitSeen === true,
+    benefitSeen:
+      draft?.benefitSeen === true ||
+      (Number.isInteger(draft?.step) && draft.step > 14),
   };
   for (const conversation of data.conversations) {
     if (

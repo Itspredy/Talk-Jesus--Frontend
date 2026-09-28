@@ -35,6 +35,7 @@ import {
 import {
   buildPlan,
   formatPrayerTime,
+  ONBOARDING_SCREEN_COUNT,
   onboardingQuestions,
   planRows,
   visibleStep,
@@ -355,7 +356,9 @@ export default function Onboarding() {
     (draft.step === 14 && !draft.benefitSeen);
   const current = visibleStep(draft);
   const question = onboardingQuestions[draft.step];
-  const resetCompletedReplay = useRef(data.onboardingSeen && draft.step === 15);
+  const resetCompletedReplay = useRef(
+    data.onboardingSeen && draft.step === 14 && draft.benefitSeen,
+  );
 
   useEffect(() => {
     if (!resetCompletedReplay.current) return;
@@ -399,13 +402,11 @@ export default function Onboarding() {
       plan: null,
     }));
   }
-  function go(step: number, benefitSeen?: boolean) {
+  function go(step: number) {
     save((d) => ({
       ...d,
       step,
-      benefitSeen:
-        benefitSeen ??
-        (step === 14 && d.step !== 14 ? d.step > 14 : d.benefitSeen),
+      benefitSeen: step === 14 && d.step === 14 && d.benefitSeen,
     }));
     setExpanded(false);
     if (step === 10 || draft.step === 10) setPrepared(false);
@@ -418,8 +419,9 @@ export default function Onboarding() {
     if (draft.step > 0) go(draft.step === 11 ? 9 : draft.step - 1);
   }
   function next() {
-    if (draft.step === 14 && !draft.benefitSeen) {
-      save((d) => ({ ...d, benefitSeen: true }));
+    if (draft.step === 14) {
+      if (draft.benefitSeen) void finish();
+      else save((d) => ({ ...d, benefitSeen: true }));
       return;
     }
     if (
@@ -429,7 +431,7 @@ export default function Onboarding() {
       toast("Choose a valid prayer time.");
       return;
     }
-    if (draft.step < 15) go(draft.step + 1);
+    if (draft.step < 14) go(draft.step + 1);
   }
   function skip() {
     if (question) answer(question.field, "Prefer not to say");
@@ -507,25 +509,6 @@ export default function Onboarding() {
       toast("Your starting path could not be saved. Please try again.");
     }
   }
-  function info(kind: "restore" | "terms" | "privacy") {
-    setModal(
-      {
-        restore: {
-          title: "Restore purchases",
-          body: "There are no purchases to restore yet. Subscription billing has not been connected.",
-        },
-        terms: {
-          title: "Terms",
-          body: "Membership pricing, billing terms, cancellation details, and the final Terms of Use will be available before purchases are enabled.",
-        },
-        privacy: {
-          title: "Your privacy",
-          body: "Your onboarding answers and conversations are saved on this device. Start again clears onboarding answers. When you send a chat message, the message and relevant recent context go to the configured AI backend to generate a reply. No reminder is scheduled from your preferred prayer time.",
-        },
-      }[kind],
-    );
-  }
-
   function screenContent() {
     if (question)
       return (
@@ -925,6 +908,13 @@ export default function Onboarding() {
                 </Copy>
               </>
             )}
+            <TextAction
+              label="Save my starting path"
+              onPress={() => {
+                void exportPath();
+              }}
+            />
+            <TextAction label="Start again" onPress={restart} />
           </>
         );
       case 12:
@@ -1124,95 +1114,12 @@ export default function Onboarding() {
             </View>
           </>
         );
-      case 15:
-        return (
-          <>
-            <Image
-              source={art.avatar}
-              style={{
-                width: 98,
-                height: 98,
-                borderRadius: 49,
-                borderWidth: 2,
-                borderColor: "#d7a653",
-                alignSelf: "center",
-                marginVertical: 15,
-              }}
-            />
-            <Heading
-              tag="Membership preview"
-              title={
-                name
-                  ? `${name}, make space for daily reflection.`
-                  : "Make space for daily reflection."
-              }
-              copy="A starting path inspired by your answers."
-              centered
-            />
-            <PaperCard>
-              <Copy style={{ fontFamily: fonts.semibold, fontSize: 13 }}>
-                {plan.goal}
-              </Copy>
-              <Copy style={{ fontSize: 12, marginTop: 6 }}>
-                {plan.style} · {plan.rhythm} rhythm
-              </Copy>
-            </PaperCard>
-            <Copy
-              style={{
-                fontSize: 10,
-                color: muted,
-                textAlign: "center",
-                marginTop: 14,
-              }}
-            >
-              Paid benefits are still to be confirmed.
-            </Copy>
-            <View style={{ flexDirection: "row", gap: 10, marginTop: 20 }}>
-              {(["monthly", "yearly"] as const).map((value) => (
-                <Pressable
-                  key={value}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: draft.membership === value }}
-                  onPress={() => save((d) => ({ ...d, membership: value }))}
-                  style={{
-                    flex: 1,
-                    borderWidth: 1,
-                    borderColor:
-                      draft.membership === value ? colors.blueDark : "#d9cab6",
-                    backgroundColor:
-                      draft.membership === value ? "#eaf4fc" : colors.cream,
-                    borderRadius: 13,
-                    padding: 15,
-                  }}
-                >
-                  <Copy style={{ textTransform: "capitalize", fontSize: 12 }}>
-                    {value}
-                  </Copy>
-                  <Copy style={{ fontSize: 10, color: muted }}>
-                    Price pending
-                  </Copy>
-                </Pressable>
-              ))}
-            </View>
-            <Copy
-              style={{
-                fontSize: 10,
-                color: muted,
-                textAlign: "center",
-                marginTop: 15,
-              }}
-            >
-              Payments and subscriptions are not connected yet.
-            </Copy>
-          </>
-        );
       default:
         return null;
     }
   }
 
-  const nextDisabled =
-    !!question && !question.optional && !draft.answers[question.field];
+  const nextDisabled = !!question && !draft.answers[question.field];
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -1274,7 +1181,7 @@ export default function Onboarding() {
         </Pressable>
         <View
           accessibilityRole="progressbar"
-          accessibilityValue={{ min: 1, max: 17, now: current }}
+          accessibilityValue={{ min: 1, max: ONBOARDING_SCREEN_COUNT, now: current }}
           style={{
             flex: 1,
             height: 4,
@@ -1285,14 +1192,14 @@ export default function Onboarding() {
         >
           <View
             style={{
-              width: `${(current / 17) * 100}%`,
+              width: `${(current / ONBOARDING_SCREEN_COUNT) * 100}%`,
               height: "100%",
               backgroundColor: colors.blue,
             }}
           />
         </View>
         <Copy style={{ fontSize: 10, color: hero ? "white" : muted }}>
-          {current} of 17
+          {current} of {ONBOARDING_SCREEN_COUNT}
         </Copy>
       </View>
       <ScrollView
@@ -1316,50 +1223,7 @@ export default function Onboarding() {
           backgroundColor: hero ? "transparent" : colors.cream,
         }}
       >
-        {draft.step === 15 ? (
-          <>
-            <Primary
-              label="Subscription coming soon"
-              disabled
-              onPress={() => {}}
-            />
-            <TextAction
-              label="Continue to the app →"
-              onPress={() => {
-                void finish();
-              }}
-            />
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "center",
-                gap: 13,
-              }}
-            >
-              {(["restore", "terms", "privacy"] as const).map((kind) => (
-                <TextAction
-                  key={kind}
-                  label={
-                    kind === "restore"
-                      ? "Restore purchases"
-                      : kind === "terms"
-                        ? "Terms"
-                        : "Privacy"
-                  }
-                  onPress={() => info(kind)}
-                />
-              ))}
-            </View>
-            <TextAction
-              label="Save my starting path"
-              onPress={() => {
-                void exportPath();
-              }}
-            />
-            <TextAction label="Start again" onPress={restart} />
-          </>
-        ) : (
-          <>
+        <>
             <Primary
               label={
                 draft.step === 0
@@ -1372,7 +1236,7 @@ export default function Onboarding() {
                         : "Preparing your plan…"
                       : draft.step === 14
                         ? draft.benefitSeen
-                          ? "See plans"
+                          ? "Continue to app →"
                           : "Get started"
                         : "Continue"
               }
@@ -1435,8 +1299,7 @@ export default function Onboarding() {
                 No account required
               </Copy>
             )}
-          </>
-        )}
+        </>
       </View>
       {modal && <InfoModal {...modal} onClose={() => setModal(null)} />}
     </KeyboardAvoidingView>

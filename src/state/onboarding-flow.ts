@@ -113,12 +113,11 @@ export function buildPlan(a: OnboardingAnswers): OnboardingPlan {
   };
 }
 
+export const ONBOARDING_SCREEN_COUNT = 16;
+
 export function visibleStep(draft: OnboardingDraft): number {
-  return (
-    draft.step +
-    1 +
-    (draft.step > 14 || (draft.step === 14 && draft.benefitSeen) ? 1 : 0)
-  );
+  const step = Math.max(0, Math.min(14, draft.step));
+  return step + 1 + (step === 14 && draft.benefitSeen ? 1 : 0);
 }
 
 export function formatPrayerTime(value: string): string {
