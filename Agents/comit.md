@@ -13,6 +13,14 @@
 
 ## History
 
+### Split the 16-screen onboarding into Expo Router routes — 2026-09-28
+
+- Moved each visible onboarding screen into its own route under `src/app/Screens/Onboarding/`, with shared visual controls and flow actions outside the route directory. The old onboarding URL is now a compatibility entry.
+- Kept the saved `step` and `benefitSeen` format, required choices, optional skips, Back behavior, six-second preparation, plan export, restart, Settings replay, and subscription-free Home handoff. Route changes wait for the draft write, and a failed write restores the prior screen.
+- Updated app entry, incomplete-user routing, and status-bar handling for the new routes. Screen copy, assets, HTML reference, and archived membership screen remain unchanged.
+- Validation: TypeScript and Expo lint passed after generating the route files; source review covered all 16 route mappings and the flow actions. iPhone appearance and interactions remain for owner verification.
+- Dedicated branch: `codex/onboarding-16-routes`, based on `codex/native-onboarding`; PR and merge remain for review by the owner.
+
 ### Remove onboarding paywall and require choice before Continue — 2026-09-28
 
 - Archived the original native screen 17 membership JSX and informational actions in `docs/archive/onboarding-screen-17-membership.md`, then removed the paywall from the active Expo onboarding. Screen 16 now finishes into Home without a subscription, and progress shows 16 screens.

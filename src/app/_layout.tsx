@@ -43,9 +43,10 @@ function AppLayout() {
     if (
       store.ready &&
       !store.data.onboardingSeen &&
-      path !== "/Screens/onboarding"
+      path !== "/Screens/onboarding" &&
+      !path.startsWith("/Screens/Onboarding")
     )
-      router.replace("/Screens/onboarding");
+      router.replace("/Screens/Onboarding");
   }, [store.ready, store.data.onboardingSeen, path]);
   const desktop = Platform.OS === "web" && width > 500;
   return (
@@ -72,7 +73,9 @@ function AppLayout() {
       >
         <StatusBar
           style={
-            path === "/Screens/Home" || path === "/Screens/onboarding"
+            path === "/Screens/Home" ||
+            path === "/Screens/onboarding" ||
+            path.startsWith("/Screens/Onboarding")
               ? "light"
               : "dark"
           }
