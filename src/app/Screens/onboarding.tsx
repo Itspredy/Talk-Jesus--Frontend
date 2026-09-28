@@ -49,11 +49,15 @@ function Heading({
   title,
   copy,
   centered = false,
+  titleSize = 40,
+  copyMaxWidth,
 }: {
   tag: string;
   title: string;
   copy?: string;
   centered?: boolean;
+  titleSize?: number;
+  copyMaxWidth?: number;
 }) {
   return (
     <View style={{ marginBottom: 18 }}>
@@ -73,8 +77,8 @@ function Heading({
         accessibilityRole="header"
         style={{
           fontFamily: fonts.display,
-          fontSize: 40,
-          lineHeight: 43,
+          fontSize: titleSize,
+          lineHeight: titleSize === 40 ? 43 : Math.round(titleSize * 1.04),
           marginTop: 12,
           marginBottom: 10,
           textAlign: centered ? "center" : "left",
@@ -89,6 +93,8 @@ function Heading({
             lineHeight: 21,
             color: muted,
             textAlign: centered ? "center" : "left",
+            maxWidth: copyMaxWidth,
+            alignSelf: copyMaxWidth ? "center" : undefined,
           }}
         >
           {copy}
@@ -963,26 +969,70 @@ export default function Onboarding() {
               tag="Here for your everyday moments"
               title={"Talk. Pray.\nReflect."}
               copy="A place to share your thoughts and find words for a prayer."
+              centered
+              titleSize={54}
+              copyMaxWidth={290}
             />
-            <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
-            >
-              <Image
-                source={art.avatar}
-                style={{ width: 48, height: 48, borderRadius: 24 }}
-              />
-              <PaperCard style={{ flex: 1 }}>
-                <Copy style={{ fontFamily: fonts.display, fontSize: 22 }}>
-                  What’s on your mind today?
+            <View style={{ marginBottom: 18, paddingHorizontal: 4 }}>
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
+              >
+                <Image
+                  source={art.avatar}
+                  style={{
+                    width: 84,
+                    height: 84,
+                    borderRadius: 42,
+                    borderWidth: 2,
+                    borderColor: "#d8a650",
+                  }}
+                />
+                <PaperCard
+                  style={{
+                    flex: 1,
+                    minHeight: 94,
+                    paddingVertical: 21,
+                    paddingHorizontal: 20,
+                    alignItems: "center",
+                  }}
+                >
+                  <Copy
+                    style={{
+                      fontFamily: fonts.display,
+                      fontSize: 25,
+                      lineHeight: 27,
+                      textAlign: "center",
+                    }}
+                  >
+                    What’s on your mind today?
+                  </Copy>
+                </PaperCard>
+              </View>
+              <PaperCard
+                blue
+                style={{
+                  alignSelf: "flex-end",
+                  width: "77%",
+                  minHeight: 88,
+                  marginTop: 8,
+                  paddingVertical: 22,
+                  paddingHorizontal: 23,
+                  alignItems: "center",
+                }}
+              >
+                <Copy
+                  style={{
+                    fontSize: 16,
+                    lineHeight: 22,
+                    color: "#225c8a",
+                    textAlign: "center",
+                  }}
+                >
+                  I could use a moment of peace.
                 </Copy>
               </PaperCard>
             </View>
-            <PaperCard blue style={{ alignSelf: "flex-end", marginTop: 8 }}>
-              <Copy style={{ fontSize: 15, color: "#225c8a" }}>
-                I could use a moment of peace.
-              </Copy>
-            </PaperCard>
-            <View style={{ marginTop: 24, gap: 16 }}>
+            <View style={{ marginVertical: 9 }}>
               {[
                 [
                   "Talk things through",
@@ -999,15 +1049,51 @@ export default function Onboarding() {
                   "Take a moment to reflect",
                   "Explore a thoughtful question.",
                 ],
-              ].map(([icon, title, copy]) => (
-                <View key={title} style={{ flexDirection: "row", gap: 12 }}>
-                  <OnboardingIcon label={icon} size={30} color={colors.gold} />
+              ].map(([icon, title, copy], index) => (
+                <View
+                  key={title}
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 13,
+                    paddingVertical: 16,
+                    borderTopWidth: index === 0 ? 0 : 1,
+                    borderTopColor: colors.line,
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 13,
+                      backgroundColor: index === 0 ? "#e5f1fa" : "#f7ead2",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <OnboardingIcon
+                      label={icon}
+                      size={31}
+                      color={index === 0 ? colors.blueDark : "#a16e25"}
+                    />
+                  </View>
                   <View style={{ flex: 1 }}>
-                    <Copy style={{ fontFamily: fonts.display, fontSize: 22 }}>
+                    <Copy
+                      style={{
+                        fontFamily: fonts.display,
+                        fontSize: 23,
+                        lineHeight: 25,
+                      }}
+                    >
                       {title}
                     </Copy>
                     <Copy
-                      style={{ fontSize: 11, lineHeight: 17, color: muted }}
+                      style={{
+                        fontSize: 11,
+                        lineHeight: 17,
+                        color: muted,
+                        marginTop: 4,
+                      }}
                     >
                       {copy}
                     </Copy>

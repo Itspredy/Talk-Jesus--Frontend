@@ -87,6 +87,10 @@ export function OnboardingIcon({
             : iconPaths[label] || iconPaths["It varies"]
         }
       />
+      {label === "Talk things through" &&
+        [8, 12, 16].map((cx) => (
+          <Circle key={cx} cx={cx} cy="11" r=".7" fill={color} stroke="none" />
+        ))}
       {label === "Prefer not to say" && (
         <Circle cx="12" cy="15" r="1" fill={color} stroke="none" />
       )}

@@ -13,6 +13,13 @@
 
 ## History
 
+### Match onboarding screen 16 benefit layout to HTML reference — 2026-09-28
+
+- Matched the native benefit screen to the supplied HTML reference with centered heading and intro, larger avatar and paper conversation bubbles, and three benefit rows with 48 px colored icon tiles, correct icon colors, chat dots, separators, typography, and spacing.
+- Reused existing inline SVG icons and bundled artwork; no generated or replacement assets. Screen wording, navigation, and the HTML source remain unchanged.
+- Validation: TypeScript and Expo lint passed; owner will review appearance on iPhone.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused visual fix. Merging remains with the owner.
+
 ### Correct onboarding story heading and remove its subtitle — 2026-09-28
 
 - Removed “Illustrative stories for this experience.” from screen 13 while keeping both story cards and portraits unchanged.
