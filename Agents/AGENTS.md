@@ -41,3 +41,7 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+-Also read @comit.md  when making any new updates or pr reqquest etc , doing any edits or then Pushing it to github
+  -- Before editing code, making updates, creating a PR, committing, or pushing to GitHub, read `Agents/comit.md` and follow its workflow rules.
+- Update `Agents/comit.md` in the same commit with a clear summary of what changed, what was fixed, and what checks passed or remain pending.
+- Push small changes to the active `Updates` PR branch; use a separate branch and PR for major updates. Never push directly to `main`, and keep the PR description current.

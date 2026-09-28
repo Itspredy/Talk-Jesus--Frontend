@@ -13,6 +13,12 @@
 
 ## History
 
+### Resolve PR #4 conflict with updates-2 — 2026-09-28
+
+- Merged `updates-2` into `codex/native-onboarding` to clear the PR's conflict. Preserved both branches' commit-log entries and the base branch's Home, Chat, Daily, Settings, and instruction updates; the onboarding flow stays as implemented in this PR.
+- Validation: Expo lint passed. TypeScript passed with `--noUncheckedSideEffectImports false`; the default check reports TS2882 for the existing `src/components/settings-theme.web.tsx` CSS side-effect import. Native phone appearance remains for owner verification.
+- PR: [#4 — Convert HTML onboarding into native Expo flow](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/4). Merging the PR remains with the owner.
+
 ### Remove onboarding paywall and require choice before Continue — 2026-09-28
 
 - Archived the original native screen 17 membership JSX and informational actions in `docs/archive/onboarding-screen-17-membership.md`, then removed the paywall from the active Expo onboarding. Screen 16 now finishes into Home without a subscription, and progress shows 16 screens.
@@ -56,6 +62,15 @@
 - Kept `Extras/html/Onboarding.html` unchanged. Adapted only browser/standalone wording for the native app; reminders and purchases remain unconnected.
 - Validation: TypeScript and ESLint passed; eight focused state and plan tests passed. Native phone appearance and the share sheet remain for owner verification.
 - Dedicated branch: `codex/native-onboarding`; open a feature PR targeting `updates-2` so earlier uncommitted changes remain separate. Do not merge without owner instruction.
+
+### Correct misleading claims across the app — 2026-09-28
+
+- Audited Home, Chat, Daily, Settings, onboarding, history, the Coming Soon page, and the app's chat/storage paths against visible copy.
+- Replaced the time-dependent fixed greeting with "Welcome" and renamed the static verse/reflection/prayer content so it no longer implies daily rotation. The Home bell now opens the reflection screen instead of presenting a fake notification toast.
+- Removed the verification badge beside the Jesus chat persona and changed the presence/typing labels to identify an AI text conversation. Removed the production-facing "Expo app preview" version detail.
+- Clarified that clearing local conversations cannot retract text already sent to the AI backend. Matching copy and bell behavior were updated in the local HTML demo, which is outside the Main App Git repository.
+- Validation: TypeScript and Expo lint passed in the `updates-2` checkout; HTML inline-script syntax passed during the original edit. Backend availability and phone/browser appearance remain unverified.
+- Branch: `updates-2`; add this focused commit to [PR #3 — Updates](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/3). Main remains unchanged.
 
 ### Correct privacy explanation for live text chat — 2026-09-28
 

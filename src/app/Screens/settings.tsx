@@ -224,7 +224,7 @@ export default function Settings() {
         >
           <Icon name="chevron-right" size={17} />
         </Row>
-        <Row icon="info" title="App version" detail="Expo app preview">
+        <Row icon="info" title="App version" detail="Current version">
           <Copy style={{ fontSize: 12 }}>1.0.0</Copy>
         </Row>
         <Button
@@ -235,7 +235,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Clear local conversations?",
-              text: "This removes conversations, drafts, saved responses and verse, and resets preferences on this device. It does not affect any account or cloud data. This cannot be undone.",
+              text: "This removes conversations, drafts, saved responses and the saved verse preference, and resets settings on this device. It does not retract text already sent to the AI backend. This cannot be undone.",
               confirm: {
                 label: "Clear now",
                 run: () => {
