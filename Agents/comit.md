@@ -13,12 +13,18 @@
 
 ## History
 
+### Record RevenueCat PR handoff — 2026-09-28
+
+- Added the created PR #6 link and existing implementation commit hashes to the RevenueCat change log. The PR targets `codex/native-onboarding` so it contains only the subscription work layered on the 16-screen onboarding flow.
+- Validation: documentation-only update; the implementation's TypeScript, Expo lint, state checks, and HTML inline-script syntax were already recorded below. Native purchases remain for owner verification.
+- PR: [#6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
 ### Configure Apple public RevenueCat SDK key for production — 2026-09-28
 
 - Added the owner-provided Apple public SDK key to the EAS production build profile. The development profile continues to use the separate Test Store key, and no secret REST API key was added to the app.
 - Updated the setup guide to identify the configured release key and the remaining RevenueCat app and bundle-ID match check.
 - Validation: static configuration and Git whitespace checks passed. RevenueCat dashboard ownership and native purchases remain for the owner to verify.
-- Branch: `codex/revenuecat-paywall`; this commit extends the dedicated RevenueCat PR work. Merging remains with the owner.
+- Commit: `5c8c7ea`. Branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
 
 ### Integrate RevenueCat onboarding paywall and subscription management — 2026-09-28
 
@@ -26,7 +32,7 @@
 - Added the current RevenueCat offering as onboarding screen 17 after the existing benefit screen. Dashboard close-button configuration controls soft dismissal; purchase and restore confirm `talkjesus_pro`. Saved progress resumes the paywall, while users already in Home remain admitted.
 - Added Customer Center access in Settings, a retry and restore surface for paywall errors, and a dashboard setup guide for `monthly`, `yearly`, the entitlement, offering, and paywall. The separate local HTML demo has a matching Settings entry that states purchases are iPhone-only; that file is outside this Git repository.
 - Validation: TypeScript, Expo lint, Git whitespace, HTML inline-script syntax, and existing onboarding/model state checks passed. Native purchase presentation and dashboard configuration remain for the owner to verify. Original checkout's uncommitted files were preserved in a separate worktree.
-- Dedicated branch: `codex/revenuecat-paywall`; PR title `Integrate RevenueCat onboarding paywall`. Merging remains with the owner.
+- Commit: `7ddcf69`. Dedicated branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
 
 ### Resolve PR #4 conflict with updates-2 — 2026-09-28
 
