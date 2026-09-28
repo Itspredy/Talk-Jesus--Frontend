@@ -32,7 +32,7 @@ For an App Store build, create the matching **Apple App Store** subscriptions in
 
 ## 3. Production key
 
-Set `EXPO_PUBLIC_REVENUECAT_APPLE_API_KEY` to the project's Apple **public SDK key** (`appl_...`) in the EAS `production` environment before a store build. The production build profile checks this key and rejects a missing or Test Store key. `EXPO_PUBLIC_` values are included in the app bundle, so do not put a RevenueCat secret API key here.
+The Apple **public SDK key** (`appl_...`) supplied by the owner is configured in the EAS `production` build profile as `EXPO_PUBLIC_REVENUECAT_APPLE_API_KEY`. The production build profile checks this key and rejects a missing or Test Store key. Confirm in RevenueCat that the key belongs to the Apple app with bundle ID `com.Talkjesus.app` before submitting. `EXPO_PUBLIC_` values are included in the app bundle, so do not put a RevenueCat secret API key here.
 
 ## 4. App behavior and code
 

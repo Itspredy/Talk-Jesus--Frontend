@@ -13,6 +13,13 @@
 
 ## History
 
+### Configure Apple public RevenueCat SDK key for production — 2026-09-28
+
+- Added the owner-provided Apple public SDK key to the EAS production build profile. The development profile continues to use the separate Test Store key, and no secret REST API key was added to the app.
+- Updated the setup guide to identify the configured release key and the remaining RevenueCat app and bundle-ID match check.
+- Validation: static configuration and Git whitespace checks passed. RevenueCat dashboard ownership and native purchases remain for the owner to verify.
+- Branch: `codex/revenuecat-paywall`; this commit extends the dedicated RevenueCat PR work. Merging remains with the owner.
+
 ### Integrate RevenueCat onboarding paywall and subscription management — 2026-09-28
 
 - Installed the RevenueCat Purchases and UI SDKs plus Expo development client. Configured the provided Test Store key for development and required an Apple public SDK key for production builds.
