@@ -13,6 +13,12 @@
 
 ## History
 
+### Resolve PR #5 conflict with native onboarding — 2026-09-28
+
+- Merged the latest `codex/native-onboarding` base into `codex/onboarding-16-routes` and preserved both branches' commit-log entries. The base branch's Home, Chat, Daily, Settings, and instruction updates merged without changing the 16 onboarding routes.
+- Validation: TypeScript and Expo lint passed; Git reported no remaining conflict markers or whitespace errors. Phone routing and appearance remain for owner verification.
+- PR: [#5 — Split onboarding into 16 Expo Router screens](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging the PR remains with the owner.
+
 ### Number onboarding route files by screen — 2026-09-28
 
 - Renamed all 16 visible onboarding route files to `screen-01-welcome.tsx` through `screen-16-benefits.tsx`, retaining their descriptive names. Updated the route map so saved progress, Back, and Continue still resolve to the right screen.
@@ -40,6 +46,12 @@
 - Updated app entry, incomplete-user routing, and status-bar handling for the new routes. Screen copy, assets, HTML reference, and archived membership screen remain unchanged.
 - Validation: TypeScript and Expo lint passed after generating the route files; source review covered all 16 route mappings and the flow actions. iPhone appearance and interactions remain for owner verification.
 - Implementation commit: `293cedb`; dedicated branch `codex/onboarding-16-routes`, based on `codex/native-onboarding`; [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Resolve PR #4 conflict with updates-2 — 2026-09-28
+
+- Merged `updates-2` into `codex/native-onboarding` to clear the PR's conflict. Preserved both branches' commit-log entries and the base branch's Home, Chat, Daily, Settings, and instruction updates; the onboarding flow stays as implemented in this PR.
+- Validation: Expo lint passed. TypeScript passed with `--noUncheckedSideEffectImports false`; the default check reports TS2882 for the existing `src/components/settings-theme.web.tsx` CSS side-effect import. Native phone appearance remains for owner verification.
+- PR: [#4 — Convert HTML onboarding into native Expo flow](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/4). Merging the PR remains with the owner.
 
 ### Remove onboarding paywall and require choice before Continue — 2026-09-28
 
@@ -84,6 +96,15 @@
 - Kept `Extras/html/Onboarding.html` unchanged. Adapted only browser/standalone wording for the native app; reminders and purchases remain unconnected.
 - Validation: TypeScript and ESLint passed; eight focused state and plan tests passed. Native phone appearance and the share sheet remain for owner verification.
 - Dedicated branch: `codex/native-onboarding`; open a feature PR targeting `updates-2` so earlier uncommitted changes remain separate. Do not merge without owner instruction.
+
+### Correct misleading claims across the app — 2026-09-28
+
+- Audited Home, Chat, Daily, Settings, onboarding, history, the Coming Soon page, and the app's chat/storage paths against visible copy.
+- Replaced the time-dependent fixed greeting with "Welcome" and renamed the static verse/reflection/prayer content so it no longer implies daily rotation. The Home bell now opens the reflection screen instead of presenting a fake notification toast.
+- Removed the verification badge beside the Jesus chat persona and changed the presence/typing labels to identify an AI text conversation. Removed the production-facing "Expo app preview" version detail.
+- Clarified that clearing local conversations cannot retract text already sent to the AI backend. Matching copy and bell behavior were updated in the local HTML demo, which is outside the Main App Git repository.
+- Validation: TypeScript and Expo lint passed in the `updates-2` checkout; HTML inline-script syntax passed during the original edit. Backend availability and phone/browser appearance remain unverified.
+- Branch: `updates-2`; add this focused commit to [PR #3 — Updates](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/3). Main remains unchanged.
 
 ### Correct privacy explanation for live text chat — 2026-09-28
 

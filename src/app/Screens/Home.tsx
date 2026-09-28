@@ -51,7 +51,7 @@ export default function Home() {
                   },
                 },
                 {
-                  label: "Today's reflection",
+                  label: "Reflection",
                   icon: "book-open",
                   run: () => router.push("/Screens/daily"),
                 },
@@ -70,9 +70,9 @@ export default function Home() {
           }
         />
         <IconButton
-          name="bell"
-          label="Notifications"
-          onPress={() => toast("Your daily reflection is ready")}
+          name="book-open"
+          label="Open reflection"
+          onPress={() => router.push("/Screens/daily")}
         />
       </View>
       <View
@@ -83,7 +83,7 @@ export default function Home() {
         }}
       >
         <Copy style={{ color: "#7a5c38", fontFamily: fonts.bold }}>
-          Good morning
+          Welcome
         </Copy>
         <Copy
           accessibilityRole="header"
@@ -177,7 +177,7 @@ export default function Home() {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Verse of the Day"
+          accessibilityLabel="Featured verse"
           onPress={() => router.push("/Screens/daily")}
           style={{
             width: "100%",
@@ -205,7 +205,7 @@ export default function Home() {
               <Copy
                 style={{ color: "#fff", fontSize: 12, fontFamily: fonts.bold }}
               >
-                Verse of the Day
+                Featured verse
               </Copy>
             </View>
             <Copy style={{ color: "#fff", fontSize: 12 }}>
