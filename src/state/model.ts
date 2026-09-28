@@ -113,7 +113,7 @@ export function restoreData(raw: string): AppData {
   const draft = data.onboardingDraft;
   data.onboardingDraft = {
     step: Number.isInteger(draft?.step)
-      ? Math.max(0, Math.min(14, draft.step))
+      ? Math.max(0, Math.min(15, draft.step))
       : 0,
     answers:
       draft?.answers && typeof draft.answers === "object" ? draft.answers : {},

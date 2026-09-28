@@ -19,11 +19,13 @@ test("the chosen concern and style produce the same first-message rules as the H
   );
 });
 
-test("the benefit screen is the sixteenth and final visible position", () => {
+test("the benefit screen is sixteenth and the RevenueCat paywall is seventeenth", () => {
   const draft = initialOnboardingDraft();
   assert.equal(visibleStep(draft), 1);
   draft.step = 14;
   assert.equal(visibleStep(draft), 15);
   draft.benefitSeen = true;
   assert.equal(visibleStep(draft), 16);
+  draft.step = 15;
+  assert.equal(visibleStep(draft), 17);
 });

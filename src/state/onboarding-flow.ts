@@ -113,10 +113,11 @@ export function buildPlan(a: OnboardingAnswers): OnboardingPlan {
   };
 }
 
-export const ONBOARDING_SCREEN_COUNT = 16;
+export const ONBOARDING_SCREEN_COUNT = 17;
 
 export function visibleStep(draft: OnboardingDraft): number {
-  const step = Math.max(0, Math.min(14, draft.step));
+  const step = Math.max(0, Math.min(15, draft.step));
+  if (step === 15) return 17;
   return step + 1 + (step === 14 && draft.benefitSeen ? 1 : 0);
 }
 

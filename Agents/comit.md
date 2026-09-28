@@ -13,6 +13,14 @@
 
 ## History
 
+### Integrate RevenueCat onboarding paywall and subscription management — 2026-09-28
+
+- Installed the RevenueCat Purchases and UI SDKs plus Expo development client. Configured the provided Test Store key for development and required an Apple public SDK key for production builds.
+- Added the current RevenueCat offering as onboarding screen 17 after the existing benefit screen. Dashboard close-button configuration controls soft dismissal; purchase and restore confirm `talkjesus_pro`. Saved progress resumes the paywall, while users already in Home remain admitted.
+- Added Customer Center access in Settings, a retry and restore surface for paywall errors, and a dashboard setup guide for `monthly`, `yearly`, the entitlement, offering, and paywall. The separate local HTML demo has a matching Settings entry that states purchases are iPhone-only; that file is outside this Git repository.
+- Validation: TypeScript, Expo lint, Git whitespace, HTML inline-script syntax, and existing onboarding/model state checks passed. Native purchase presentation and dashboard configuration remain for the owner to verify. Original checkout's uncommitted files were preserved in a separate worktree.
+- Dedicated branch: `codex/revenuecat-paywall`; PR title `Integrate RevenueCat onboarding paywall`. Merging remains with the owner.
+
 ### Resolve PR #4 conflict with updates-2 — 2026-09-28
 
 - Merged `updates-2` into `codex/native-onboarding` to clear the PR's conflict. Preserved both branches' commit-log entries and the base branch's Home, Chat, Daily, Settings, and instruction updates; the onboarding flow stays as implemented in this PR.

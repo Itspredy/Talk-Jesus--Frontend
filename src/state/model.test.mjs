@@ -73,13 +73,13 @@ test("an unfinished onboarding position and answers survive restore", () => {
   );
 });
 
-test("a saved draft on the removed paywall resumes on the final benefit screen", () => {
+test("a saved draft on the paywall resumes on the paywall", () => {
   const saved = initialData();
   saved.onboardingDraft.step = 15;
   saved.onboardingDraft.benefitSeen = false;
   saved.onboardingDraft.answers = { goal: "Find peace" };
   const restored = restoreData(JSON.stringify(saved));
-  assert.equal(restored.onboardingDraft.step, 14);
+  assert.equal(restored.onboardingDraft.step, 15);
   assert.equal(restored.onboardingDraft.benefitSeen, true);
   assert.equal(restored.onboardingDraft.answers.goal, "Find peace");
 });

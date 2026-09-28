@@ -25,6 +25,7 @@ import {
   PreviewChat,
 } from "@/components/onboarding-ui";
 import { OnboardingTimePicker } from "@/components/onboarding-time-picker";
+import { OnboardingPaywall } from "@/components/onboarding-paywall";
 import { useFeedback } from "@/components/feedback";
 import { commit, useAppStore } from "@/state/app-store";
 import {
@@ -420,7 +421,7 @@ export default function Onboarding() {
   }
   function next() {
     if (draft.step === 14) {
-      if (draft.benefitSeen) void finish();
+      if (draft.benefitSeen) go(15);
       else save((d) => ({ ...d, benefitSeen: true }));
       return;
     }
@@ -1114,6 +1115,8 @@ export default function Onboarding() {
             </View>
           </>
         );
+      case 15:
+        return <OnboardingPaywall onContinue={finish} />;
       default:
         return null;
     }
@@ -1215,7 +1218,7 @@ export default function Onboarding() {
       >
         {screenContent()}
       </ScrollView>
-      <View
+      {draft.step !== 15 && <View
         style={{
           paddingHorizontal: 23,
           paddingTop: 12,
@@ -1236,7 +1239,7 @@ export default function Onboarding() {
                         : "Preparing your plan…"
                       : draft.step === 14
                         ? draft.benefitSeen
-                          ? "Continue to app →"
+                          ? "See subscription options →"
                           : "Get started"
                         : "Continue"
               }
@@ -1300,7 +1303,7 @@ export default function Onboarding() {
               </Copy>
             )}
         </>
-      </View>
+      </View>}
       {modal && <InfoModal {...modal} onClose={() => setModal(null)} />}
     </KeyboardAvoidingView>
   );
