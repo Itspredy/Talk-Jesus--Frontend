@@ -13,6 +13,13 @@
 
 ## History
 
+### Correct onboarding story heading and remove its subtitle — 2026-09-28
+
+- Removed “Illustrative stories for this experience.” from screen 13 while keeping both story cards and portraits unchanged.
+- Made the screen 13 heading use a real line break. Corrected four other onboarding headings with the same literal `\n` rendering issue, without changing their wording.
+- Validation: TypeScript and Expo lint passed; source check found no remaining JSX title attributes with literal newline escapes. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused copy and layout fix. Merging remains with the owner.
+
 ### Remove unsupported SVG accessibility prop from onboarding icons — 2026-09-28
 
 - Removed `accessibilityElementsHidden` from the decorative onboarding SVG icons because `react-native-svg` forwards it to the web DOM and React reports an invalid-prop error.

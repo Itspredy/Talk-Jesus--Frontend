@@ -553,7 +553,7 @@ export default function Onboarding() {
           <>
             <Heading
               tag="Talk to Jesus"
-              title="A quiet moment\nfor your heart."
+              title={"A quiet moment\nfor your heart."}
               copy="A place to talk, pray, and find peace."
               centered
             />
@@ -567,7 +567,7 @@ export default function Onboarding() {
           <>
             <Heading
               tag="A little time, each day"
-              title="Make prayer part\nof your day."
+              title={"Make prayer part\nof your day."}
               copy="A regular prayer time gives you a moment to pause, even on busy days."
             />
             <View
@@ -641,7 +641,7 @@ export default function Onboarding() {
           <>
             <Heading
               tag="Your daily prayer time"
-              title="Make a little time\nfor prayer."
+              title={"Make a little time\nfor prayer."}
               copy="Choose when you’d like to pause and pray each day."
             />
             <PaperCard style={{ alignItems: "center", padding: 21 }}>
@@ -926,8 +926,7 @@ export default function Onboarding() {
           <>
             <Heading
               tag="Shared moments"
-              title="A little space.\nA meaningful moment."
-              copy="Illustrative stories for this experience."
+              title={"A little space.\nA meaningful moment."}
             />
             <Story
               image={sarah}
@@ -962,7 +961,7 @@ export default function Onboarding() {
           <>
             <Heading
               tag="Here for your everyday moments"
-              title="Talk. Pray.\nReflect."
+              title={"Talk. Pray.\nReflect."}
               copy="A place to share your thoughts and find words for a prayer."
             />
             <View
