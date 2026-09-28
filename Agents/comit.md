@@ -13,6 +13,56 @@
 
 ## History
 
+### Resolve PR #4 conflict with updates-2 — 2026-09-28
+
+- Merged `updates-2` into `codex/native-onboarding` to clear the PR's conflict. Preserved both branches' commit-log entries and the base branch's Home, Chat, Daily, Settings, and instruction updates; the onboarding flow stays as implemented in this PR.
+- Validation: Expo lint passed. TypeScript passed with `--noUncheckedSideEffectImports false`; the default check reports TS2882 for the existing `src/components/settings-theme.web.tsx` CSS side-effect import. Native phone appearance remains for owner verification.
+- PR: [#4 — Convert HTML onboarding into native Expo flow](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/4). Merging the PR remains with the owner.
+
+### Remove onboarding paywall and require choice before Continue — 2026-09-28
+
+- Archived the original native screen 17 membership JSX and informational actions in `docs/archive/onboarding-screen-17-membership.md`, then removed the paywall from the active Expo onboarding. Screen 16 now finishes into Home without a subscription, and progress shows 16 screens.
+- Restored saved drafts from the removed paywall to the final benefit screen, removed the unused membership selection from new draft state, and kept Save my starting path and Start again on the plan screen.
+- Continue now waits for a selected answer on every choice screen, including gender and age. Prefer not to say counts as a selection; the existing Skip for now actions remain available. The HTML reference and unrelated uncommitted app edits remain unchanged.
+- Validation: TypeScript and Expo lint passed; nine model and onboarding-flow tests passed, including removed-paywall resume. Phone appearance and interaction remain for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused flow change. Merging remains with the owner.
+
+### Match onboarding screen 16 benefit layout to HTML reference — 2026-09-28
+
+- Matched the native benefit screen to the supplied HTML reference with centered heading and intro, larger avatar and paper conversation bubbles, and three benefit rows with 48 px colored icon tiles, correct icon colors, chat dots, separators, typography, and spacing.
+- Reused existing inline SVG icons and bundled artwork; no generated or replacement assets. Screen wording, navigation, and the HTML source remain unchanged.
+- Validation: TypeScript and Expo lint passed; owner will review appearance on iPhone.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused visual fix. Merging remains with the owner.
+
+### Correct onboarding story heading and remove its subtitle — 2026-09-28
+
+- Removed “Illustrative stories for this experience.” from screen 13 while keeping both story cards and portraits unchanged.
+- Made the screen 13 heading use a real line break. Corrected four other onboarding headings with the same literal `\n` rendering issue, without changing their wording.
+- Validation: TypeScript and Expo lint passed; source check found no remaining JSX title attributes with literal newline escapes. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused copy and layout fix. Merging remains with the owner.
+
+### Remove unsupported SVG accessibility prop from onboarding icons — 2026-09-28
+
+- Removed `accessibilityElementsHidden` from the decorative onboarding SVG icons because `react-native-svg` forwards it to the web DOM and React reports an invalid-prop error.
+- The choice text remains the accessible label. No image, screen copy, or navigation behavior changed.
+- Validation: no remaining uses of the prop in `src`; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
+### Fix paper textures overflowing onboarding cards — 2026-09-28
+
+- Constrained cream and blue paper artwork to each onboarding card and chat bubble. This fixes the source-size textures covering neighboring text in Expo web and keeps option icons above the paper.
+- Kept the original PNGs and screen content. Updated the chat preview shadow on web to avoid the deprecated shadow-style warning while retaining native shadows.
+- Validation: inspected the welcome conversation and goal choice cards in Expo web; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
+### Rebuild the HTML onboarding as a native 17-screen flow — 2026-09-28
+
+- Replaced the three-slide Expo introduction with the 17-screen HTML sequence, including its choices, plan, preview conversations, illustrative graph and stories, membership preview, and subscription-free route to Home.
+- Added saved onboarding progress and older-data normalization without changing existing conversations. Bundled the existing Sarah and Daniel portrait files, loaded DM Sans 600, and added Expo Sharing for the JSON starting-path export.
+- Kept `Extras/html/Onboarding.html` unchanged. Adapted only browser/standalone wording for the native app; reminders and purchases remain unconnected.
+- Validation: TypeScript and ESLint passed; eight focused state and plan tests passed. Native phone appearance and the share sheet remain for owner verification.
+- Dedicated branch: `codex/native-onboarding`; open a feature PR targeting `updates-2` so earlier uncommitted changes remain separate. Do not merge without owner instruction.
+
 ### Correct misleading claims across the app — 2026-09-28
 
 - Audited Home, Chat, Daily, Settings, onboarding, history, the Coming Soon page, and the app's chat/storage paths against visible copy.

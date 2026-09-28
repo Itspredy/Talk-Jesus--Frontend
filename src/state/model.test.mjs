@@ -48,3 +48,38 @@ test("interrupted sends retain request keys and media for explicit retry", () =>
 test("unreadable versions are rejected rather than silently replaced", () => {
   assert.throws(() => restoreData('{"version":2}'));
 });
+
+test("old saved app data gains onboarding progress without losing conversations", () => {
+  const conversation = newConversation();
+  const old = initialData();
+  delete old.onboardingDraft;
+  old.onboardingSeen = true;
+  old.conversations = [conversation];
+  const restored = restoreData(JSON.stringify(old));
+  assert.equal(restored.onboardingSeen, true);
+  assert.equal(restored.conversations[0].id, conversation.id);
+  assert.equal(restored.onboardingDraft.step, 0);
+});
+
+test("an unfinished onboarding position and answers survive restore", () => {
+  const saved = initialData();
+  saved.onboardingDraft.step = 9;
+  saved.onboardingDraft.answers = { goal: "Find peace", time: "14:00" };
+  const restored = restoreData(JSON.stringify(saved));
+  assert.equal(restored.onboardingDraft.step, 9);
+  assert.deepEqual(
+    restored.onboardingDraft.answers,
+    saved.onboardingDraft.answers,
+  );
+});
+
+test("a saved draft on the removed paywall resumes on the final benefit screen", () => {
+  const saved = initialData();
+  saved.onboardingDraft.step = 15;
+  saved.onboardingDraft.benefitSeen = false;
+  saved.onboardingDraft.answers = { goal: "Find peace" };
+  const restored = restoreData(JSON.stringify(saved));
+  assert.equal(restored.onboardingDraft.step, 14);
+  assert.equal(restored.onboardingDraft.benefitSeen, true);
+  assert.equal(restored.onboardingDraft.answers.goal, "Find peace");
+});
