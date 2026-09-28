@@ -124,18 +124,6 @@ export default function Chat() {
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
             <Copy style={{ fontFamily: fonts.bold, fontSize: 16 }}>Jesus</Copy>
-            <View
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 7,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#3e83bb",
-              }}
-            >
-              <Copy style={{ color: "#fff", fontSize: 9 }}>✓</Copy>
-            </View>
           </View>
           <View
             style={{
@@ -154,7 +142,7 @@ export default function Chat() {
               }}
             />
             <Copy style={{ color: "#756b62", fontSize: 10 }}>
-              Always here for you
+              AI conversation · text only
             </Copy>
           </View>
         </View>
@@ -356,7 +344,7 @@ export default function Chat() {
           ))}
           {pending && (
             <View
-              accessibilityLabel="Jesus is responding"
+              accessibilityLabel="AI is responding"
               style={{ flexDirection: "row", gap: 7, alignItems: "center" }}
             >
               <Avatar size={27} />

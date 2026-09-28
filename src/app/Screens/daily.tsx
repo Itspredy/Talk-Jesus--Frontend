@@ -112,7 +112,7 @@ export default function Daily() {
           </Copy>
         </View>
         <View style={s.section}>
-          <Copy style={s.heading}>Daily reflection</Copy>
+          <Copy style={s.heading}>Reflection</Copy>
           <Copy style={s.body}>
             You do not need to have every answer today. Make room for one honest
             breath, one small prayer, and one gentle next step.
@@ -140,7 +140,7 @@ export default function Daily() {
           </View>
         </View>
         <View style={s.section}>
-          <Copy style={s.heading}>Prayer of the day</Copy>
+          <Copy style={s.heading}>A prayer</Copy>
           <Copy selectable style={s.body}>
             Lord, meet me where I am today. Give me courage for what I can
             change, patience for what I cannot, and wisdom to know the next

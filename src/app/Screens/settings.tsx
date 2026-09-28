@@ -218,13 +218,13 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Privacy & AI transparency",
-              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). This development preview uses simulated replies. The live backend is not connected yet. After connection, only your text and relevant conversation context are sent to the configured backend; provider keys stay on the server. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
+              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. If the service is unavailable, your message remains available to retry. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
             })
           }
         >
           <Icon name="chevron-right" size={17} />
         </Row>
-        <Row icon="info" title="App version" detail="Expo app preview">
+        <Row icon="info" title="App version" detail="Current version">
           <Copy style={{ fontSize: 12 }}>1.0.0</Copy>
         </Row>
         <Button
@@ -235,7 +235,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Clear local conversations?",
-              text: "This removes conversations, drafts, saved responses and verse, and resets preferences on this device. It does not affect any account or cloud data. This cannot be undone.",
+              text: "This removes conversations, drafts, saved responses and the saved verse preference, and resets settings on this device. It does not retract text already sent to the AI backend. This cannot be undone.",
               confirm: {
                 label: "Clear now",
                 run: () => {
