@@ -1,7 +1,7 @@
 import { useEffect, useState, type PropsWithChildren } from "react";
 import {
   AccessibilityInfo,
-  ImageBackground,
+  Platform,
   StyleSheet,
   View,
 } from "react-native";
@@ -101,14 +101,15 @@ export function PaperCard({
   style,
 }: PropsWithChildren<{ blue?: boolean; style?: object }>) {
   return (
-    <ImageBackground
-      source={blue ? art.bluePaper : art.paper}
-      resizeMode="stretch"
-      style={[{ padding: 20, justifyContent: "center" }, style]}
-      imageStyle={{ borderRadius: 12 }}
-    >
+    <View style={[{ padding: 20, justifyContent: "center" }, style]}>
+      <Image
+        source={blue ? art.bluePaper : art.paper}
+        contentFit="fill"
+        style={[StyleSheet.absoluteFill, { borderRadius: 12, zIndex: -1 }]}
+        alt=""
+      />
       {children}
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -270,9 +271,14 @@ const previewStyles = StyleSheet.create({
     overflow: "hidden",
     alignSelf: "center",
     marginVertical: 14,
-    shadowColor: colors.ink,
-    shadowOpacity: 0.18,
-    shadowRadius: 15,
+    ...Platform.select({
+      web: { boxShadow: "0 6px 15px rgba(47, 41, 34, 0.18)" },
+      default: {
+        shadowColor: colors.ink,
+        shadowOpacity: 0.18,
+        shadowRadius: 15,
+      },
+    }),
   },
   header: {
     padding: 11,

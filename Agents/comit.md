@@ -13,6 +13,13 @@
 
 ## History
 
+### Fix paper textures overflowing onboarding cards — 2026-09-28
+
+- Constrained cream and blue paper artwork to each onboarding card and chat bubble. This fixes the source-size textures covering neighboring text in Expo web and keeps option icons above the paper.
+- Kept the original PNGs and screen content. Updated the chat preview shadow on web to avoid the deprecated shadow-style warning while retaining native shadows.
+- Validation: inspected the welcome conversation and goal choice cards in Expo web; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
 ### Rebuild the HTML onboarding as a native 17-screen flow — 2026-09-28
 
 - Replaced the three-slide Expo introduction with the 17-screen HTML sequence, including its choices, plan, preview conversations, illustrative graph and stories, membership preview, and subscription-free route to Home.
