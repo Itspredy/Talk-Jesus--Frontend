@@ -13,6 +13,14 @@
 
 ## History
 
+### Rebuild the HTML onboarding as a native 17-screen flow — 2026-09-28
+
+- Replaced the three-slide Expo introduction with the 17-screen HTML sequence, including its choices, plan, preview conversations, illustrative graph and stories, membership preview, and subscription-free route to Home.
+- Added saved onboarding progress and older-data normalization without changing existing conversations. Bundled the existing Sarah and Daniel portrait files, loaded DM Sans 600, and added Expo Sharing for the JSON starting-path export.
+- Kept `Extras/html/Onboarding.html` unchanged. Adapted only browser/standalone wording for the native app; reminders and purchases remain unconnected.
+- Validation: TypeScript and ESLint passed; eight focused state and plan tests passed. Native phone appearance and the share sheet remain for owner verification.
+- Dedicated branch: `codex/native-onboarding`; open a feature PR targeting `updates-2` so earlier uncommitted changes remain separate. Do not merge without owner instruction.
+
 ### Correct privacy explanation for live text chat — 2026-09-28
 
 - Fixed the Settings privacy dialog, which incorrectly said replies were simulated and the backend was disconnected. It now explains that sent text and relevant recent conversation context go to the configured AI backend, while conversations and preferences remain stored locally and provider keys stay server-side.

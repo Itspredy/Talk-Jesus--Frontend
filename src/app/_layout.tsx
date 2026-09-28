@@ -4,6 +4,7 @@ import { useFonts } from "expo-font";
 import {
   DMSans_400Regular,
   DMSans_500Medium,
+  DMSans_600SemiBold,
   DMSans_700Bold,
 } from "@expo-google-fonts/dm-sans";
 import { LibreCaslonDisplay_400Regular } from "@expo-google-fonts/libre-caslon-display";
@@ -27,6 +28,7 @@ function AppLayout() {
   const [fontsLoaded, fontError] = useFonts({
     DMSans_400Regular,
     DMSans_500Medium,
+    DMSans_600SemiBold,
     DMSans_700Bold,
     LibreCaslonDisplay_400Regular,
   });
@@ -38,7 +40,11 @@ function AppLayout() {
     void initialize();
   }, []);
   useEffect(() => {
-    if (store.ready && !store.data.onboardingSeen && path !== "/Screens/onboarding")
+    if (
+      store.ready &&
+      !store.data.onboardingSeen &&
+      path !== "/Screens/onboarding"
+    )
       router.replace("/Screens/onboarding");
   }, [store.ready, store.data.onboardingSeen, path]);
   const desktop = Platform.OS === "web" && width > 500;
@@ -65,7 +71,11 @@ function AppLayout() {
         }}
       >
         <StatusBar
-          style={path === "/Screens/Home" || path === "/Screens/onboarding" ? "light" : "dark"}
+          style={
+            path === "/Screens/Home" || path === "/Screens/onboarding"
+              ? "light"
+              : "dark"
+          }
         />
         {!fontsLoaded || !store.ready ? (
           <View
