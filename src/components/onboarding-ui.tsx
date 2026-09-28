@@ -1,13 +1,9 @@
 import { useEffect, useState, type PropsWithChildren } from "react";
-import {
-  AccessibilityInfo,
-  Platform,
-  StyleSheet,
-  View,
-} from "react-native";
+import { AccessibilityInfo, Platform, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import Svg, { Circle, Path, Text as SvgText } from "react-native-svg";
 import Animated, {
+  Easing,
   FadeIn,
   cancelAnimation,
   useAnimatedStyle,
@@ -347,32 +343,63 @@ export function PreparationAnimation({ prepared }: { prepared: boolean }) {
   const reduceMotion = useReducedMotion();
   const turn = useSharedValue(0);
   const progress = useSharedValue(0);
+  const [trackWidth, setTrackWidth] = useState(0);
   useEffect(() => {
-    if (reduceMotion || prepared) {
+    if (reduceMotion) {
       cancelAnimation(turn);
-      turn.value = 0;
-      progress.value = 1;
+      cancelAnimation(progress);
+      turn.set(0);
+      progress.set(prepared ? 1 : 0);
       return;
     }
-    turn.value = withRepeat(withTiming(360, { duration: 5000 }), -1, false);
-    progress.value = withTiming(1, { duration: 6000 });
+    if (prepared) {
+      cancelAnimation(turn);
+      turn.set(0);
+      progress.set(1);
+      return;
+    }
+    turn.set(
+      withRepeat(
+        withTiming(360, { duration: 5000, easing: Easing.linear }),
+        -1,
+        false,
+      ),
+    );
+    progress.set(
+      withTiming(1, {
+        duration: 6000,
+        easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+      }),
+    );
     return () => {
       cancelAnimation(turn);
       cancelAnimation(progress);
     };
   }, [prepared, reduceMotion, progress, turn]);
   const sunStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${turn.value}deg` }],
+    transform: [{ rotate: `${turn.get()}deg` }],
   }));
-  const barStyle = useAnimatedStyle(() => ({
-    width: `${progress.value * 100}%` as `${number}%`,
-  }));
+  const barStyle = useAnimatedStyle(
+    () => ({
+      width: trackWidth * progress.get(),
+    }),
+    [trackWidth],
+  );
   return (
     <View style={{ alignItems: "center", marginVertical: 25 }}>
       <Animated.View style={sunStyle}>
-        <Copy style={{ fontSize: 50, color: colors.gold }}>☼</Copy>
+        <Svg width={50} height={50} viewBox="0 0 48 48" fill="none">
+          <Circle cx="24" cy="24" r="10" stroke={colors.gold} strokeWidth="2" />
+          <Path
+            d="M24 1v11m0 27v7M2 24h10m27 0h7M8.5 8.5l7.8 7.8m15.4 15.4 6 6m0-29.2-6 6m-15.4 15.4-7.8 7.8"
+            stroke={colors.gold}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </Svg>
       </Animated.View>
       <View
+        onLayout={(event) => setTrackWidth(event.nativeEvent.layout.width)}
         style={{
           width: "100%",
           height: 5,
@@ -384,7 +411,14 @@ export function PreparationAnimation({ prepared }: { prepared: boolean }) {
       >
         <Animated.View
           style={[
-            { height: 5, backgroundColor: colors.gold, borderRadius: 4 },
+            {
+              position: "absolute",
+              left: 0,
+              top: 0,
+              height: 5,
+              backgroundColor: colors.gold,
+              borderRadius: 4,
+            },
             barStyle,
           ]}
         />

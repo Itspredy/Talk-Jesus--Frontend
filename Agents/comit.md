@@ -13,6 +13,13 @@
 
 ## History
 
+### Restore visible plan-preparation motion on screen 11 — 2026-09-28
+
+- Replaced the nearly symmetrical sun text glyph with a gold SVG sun whose rotation is visible, and made the loading line fill across its measured width. It now follows the HTML reference's continuous five-second turn and six-second eased fill while the existing preparation timer runs.
+- Kept reduced-motion behavior: the sun stays still and the line changes state when preparation completes. No screen copy, plan logic, route behavior, assets, or HTML changed.
+- Validation: TypeScript and Expo lint passed; iPhone appearance and motion remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
 ### Link the onboarding route refactor PR — 2026-09-28
 
 - Recorded [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5) and the implementation commit `293cedb` for the 16-route onboarding split. This documentation update changes no app behavior.
