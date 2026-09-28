@@ -79,7 +79,6 @@ export function OnboardingIcon({
       strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
-      accessibilityElementsHidden
     >
       <Path
         d={

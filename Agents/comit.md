@@ -13,6 +13,13 @@
 
 ## History
 
+### Remove unsupported SVG accessibility prop from onboarding icons — 2026-09-28
+
+- Removed `accessibilityElementsHidden` from the decorative onboarding SVG icons because `react-native-svg` forwards it to the web DOM and React reports an invalid-prop error.
+- The choice text remains the accessible label. No image, screen copy, or navigation behavior changed.
+- Validation: no remaining uses of the prop in `src`; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
 ### Fix paper textures overflowing onboarding cards — 2026-09-28
 
 - Constrained cream and blue paper artwork to each onboarding card and chat bubble. This fixes the source-size textures covering neighboring text in Expo web and keeps option icons above the paper.
