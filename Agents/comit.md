@@ -13,6 +13,15 @@
 
 ## History
 
+### Correct misleading claims across the app — 2026-09-28
+
+- Audited Home, Chat, Daily, Settings, onboarding, history, the Coming Soon page, and the app's chat/storage paths against visible copy.
+- Replaced the time-dependent fixed greeting with "Welcome" and renamed the static verse/reflection/prayer content so it no longer implies daily rotation. The Home bell now opens the reflection screen instead of presenting a fake notification toast.
+- Removed the verification badge beside the Jesus chat persona and changed the presence/typing labels to identify an AI text conversation. Removed the production-facing "Expo app preview" version detail.
+- Clarified that clearing local conversations cannot retract text already sent to the AI backend. Matching copy and bell behavior were updated in the local HTML demo, which is outside the Main App Git repository.
+- Validation: TypeScript and Expo lint passed in the `updates-2` checkout; HTML inline-script syntax passed during the original edit. Backend availability and phone/browser appearance remain unverified.
+- Branch: `updates-2`; add this focused commit to [PR #3 — Updates](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/3). Main remains unchanged.
+
 ### Correct privacy explanation for live text chat — 2026-09-28
 
 - Fixed the Settings privacy dialog, which incorrectly said replies were simulated and the backend was disconnected. It now explains that sent text and relevant recent conversation context go to the configured AI backend, while conversations and preferences remain stored locally and provider keys stay server-side.
