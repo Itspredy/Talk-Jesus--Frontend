@@ -2,22 +2,22 @@ import type { OnboardingDraft } from "./model";
 import { visibleStep } from "./onboarding-flow";
 
 export const ONBOARDING_ROUTES = [
-  "/Screens/Onboarding",
-  "/Screens/Onboarding/goal",
-  "/Screens/Onboarding/gender",
-  "/Screens/Onboarding/age",
-  "/Screens/Onboarding/prayer-illustration",
-  "/Screens/Onboarding/name",
-  "/Screens/Onboarding/concern",
-  "/Screens/Onboarding/prayer-rhythm",
-  "/Screens/Onboarding/conversation-style",
-  "/Screens/Onboarding/prayer-time",
-  "/Screens/Onboarding/preparing-plan",
-  "/Screens/Onboarding/your-plan",
-  "/Screens/Onboarding/shared-moments",
-  "/Screens/Onboarding/calm-preview",
-  "/Screens/Onboarding/personalized-preview",
-  "/Screens/Onboarding/benefits",
+  "/Screens/Onboarding/screen-01-welcome",
+  "/Screens/Onboarding/screen-02-goal",
+  "/Screens/Onboarding/screen-03-gender",
+  "/Screens/Onboarding/screen-04-age",
+  "/Screens/Onboarding/screen-05-prayer-illustration",
+  "/Screens/Onboarding/screen-06-name",
+  "/Screens/Onboarding/screen-07-concern",
+  "/Screens/Onboarding/screen-08-prayer-rhythm",
+  "/Screens/Onboarding/screen-09-conversation-style",
+  "/Screens/Onboarding/screen-10-prayer-time",
+  "/Screens/Onboarding/screen-11-preparing-plan",
+  "/Screens/Onboarding/screen-12-your-plan",
+  "/Screens/Onboarding/screen-13-shared-moments",
+  "/Screens/Onboarding/screen-14-calm-preview",
+  "/Screens/Onboarding/screen-15-personalized-preview",
+  "/Screens/Onboarding/screen-16-benefits",
 ] as const;
 
 export function routeForStep(step: number) {

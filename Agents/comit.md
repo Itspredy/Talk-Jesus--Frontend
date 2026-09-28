@@ -13,6 +13,13 @@
 
 ## History
 
+### Number onboarding route files by screen — 2026-09-28
+
+- Renamed all 16 visible onboarding route files to `screen-01-welcome.tsx` through `screen-16-benefits.tsx`, retaining their descriptive names. Updated the route map so saved progress, Back, and Continue still resolve to the right screen.
+- Kept Expo Router's required `_layout.tsx` name and added a small `index.tsx` entry redirect that preserves first-run resume and Settings replay. Screen content, assets, animation, and the archived paywall did not change.
+- Validation: TypeScript and Expo lint passed; no stale old screen paths remained in `src`. Phone routing and appearance remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
 ### Restore visible plan-preparation motion on screen 11 — 2026-09-28
 
 - Replaced the nearly symmetrical sun text glyph with a gold SVG sun whose rotation is visible, and made the loading line fill across its measured width. It now follows the HTML reference's continuous five-second turn and six-second eased fill while the existing preparation timer runs.
