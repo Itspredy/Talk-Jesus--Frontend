@@ -20,6 +20,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
 import { router } from "expo-router";
 import { File, Paths } from "expo-file-system";
+import * as Notifications from "expo-notifications";
 import * as Sharing from "expo-sharing";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Copy } from "@/components/ui";
@@ -147,7 +148,8 @@ export function OnboardingFlow({
     if (draft.step === 14 && draft.benefitSeen) void go(14, false);
     else if (draft.step > 0) void go(draft.step === 11 ? 9 : draft.step - 1);
   }
-  function next() {
+  async function next() {
+    if (busy) return;
     if (question && !draft.answers[question.field]) return;
     if (draft.step === 10 && !prepared) return;
     if (draft.step === 14) {
@@ -161,6 +163,18 @@ export function OnboardingFlow({
     ) {
       toast("Choose a valid prayer time.");
       return;
+    }
+    if (draft.step === 9 && Platform.OS === "ios") {
+      setBusy(true);
+      try {
+        await Notifications.requestPermissionsAsync({
+          ios: { allowAlert: true, allowBadge: false, allowSound: false },
+        });
+      } catch {
+        toast("Notification permission could not be requested. You can still continue.");
+      } finally {
+        setBusy(false);
+      }
     }
     if (draft.step < 14) void go(draft.step + 1);
   }

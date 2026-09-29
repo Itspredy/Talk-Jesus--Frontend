@@ -13,6 +13,13 @@
 
 ## History
 
+### Request iOS notification permission at prayer-time onboarding — 2026-09-29
+
+- Added the SDK 57 `expo-notifications` dependency and request alert permission when the user taps Save prayer time on onboarding screen 10. Declining permission or a request failure does not block the flow; Skip for now does not request it.
+- Added a short disclosure on the prayer-time screen that permission is requested on iPhone and no reminders are sent. No notification is scheduled, sent, or registered for push delivery.
+- Affected files: onboarding flow, prayer-time screen, package manifest and lockfile. Validation: Expo lint passed; TypeScript passed with the unrelated CSS side-effect import check disabled. Standard TypeScript currently reports the existing missing declaration for `settings-theme.css`. Native permission UI and appearance remain for owner verification in a new build.
+- Branch: `codex/notification-permission`; PR targets `codex/native-onboarding`. Merging remains with the owner.
+
 ### Resolve RevenueCat PR #6 merge conflict with 16-route onboarding — 2026-09-29
 
 - Merged `codex/native-onboarding` after PR #5, kept both branches' history, and moved the RevenueCat paywall handoff into the new screen 17 route. The final benefits screen now saves paywall progress instead of completing onboarding; purchase, restore, or dashboard-enabled dismissal still leads to Home.
