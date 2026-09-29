@@ -3,5 +3,9 @@ import { useAppStore } from "@/state/app-store";
 
 export default function Index() {
   const { data } = useAppStore();
-  return <Redirect href={data.onboardingSeen ? "/Screens/Home" : "/Screens/onboarding"} />;
+  return (
+    <Redirect
+      href={data.onboardingSeen ? "/Screens/Home" : "/Screens/Onboarding"}
+    />
+  );
 }

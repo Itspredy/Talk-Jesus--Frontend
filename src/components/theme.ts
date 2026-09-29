@@ -12,6 +12,7 @@ export const colors = {
 export const fonts = {
   body: "DMSans_400Regular",
   medium: "DMSans_500Medium",
+  semibold: "DMSans_600SemiBold",
   bold: "DMSans_700Bold",
   display: "LibreCaslonDisplay_400Regular",
   serif: "Georgia",

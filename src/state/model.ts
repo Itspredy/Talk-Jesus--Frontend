@@ -27,10 +27,37 @@ export type Settings = {
   reminder: boolean;
   reminderTime: string;
 };
+export type OnboardingAnswers = Partial<
+  Record<
+    "goal" | "gender" | "age" | "name" | "pain" | "when" | "style" | "time",
+    string
+  >
+>;
+export type OnboardingPlan = {
+  goal: string;
+  concern: string;
+  style: string;
+  rhythm: "morning" | "daytime" | "evening" | "flexible";
+  time: string;
+  opener: string;
+};
+export type OnboardingDraft = {
+  step: number;
+  answers: OnboardingAnswers;
+  plan: OnboardingPlan | null;
+  benefitSeen: boolean;
+};
+export const initialOnboardingDraft = (): OnboardingDraft => ({
+  step: 0,
+  answers: {},
+  plan: null,
+  benefitSeen: false,
+});
 export type AppData = {
   version: 1;
   installationId: string;
   onboardingSeen: boolean;
+  onboardingDraft: OnboardingDraft;
   activeId: string | null;
   conversations: Conversation[];
   settings: Settings;
@@ -42,6 +69,7 @@ export const initialData = (): AppData => ({
   version: 1,
   installationId: newId(),
   onboardingSeen: false,
+  onboardingDraft: initialOnboardingDraft(),
   activeId: null,
   conversations: [],
   settings: {
@@ -82,6 +110,18 @@ export function restoreData(raw: string): AppData {
     throw new Error(
       "Saved data could not be read. Your stored copy has not been changed.",
     );
+  const draft = data.onboardingDraft;
+  data.onboardingDraft = {
+    step: Number.isInteger(draft?.step)
+      ? Math.max(0, Math.min(15, draft.step))
+      : 0,
+    answers:
+      draft?.answers && typeof draft.answers === "object" ? draft.answers : {},
+    plan: draft?.plan && typeof draft.plan === "object" ? draft.plan : null,
+    benefitSeen:
+      draft?.benefitSeen === true ||
+      (Number.isInteger(draft?.step) && draft.step > 14),
+  };
   for (const conversation of data.conversations) {
     if (
       typeof conversation.id !== "string" ||

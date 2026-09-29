@@ -13,6 +13,132 @@
 
 ## History
 
+### Merge latest app branches into main — 2026-09-29
+
+- Merged the current `codex/native-onboarding` branch into the latest `main`, bringing together the prior Updates work, native onboarding, 16 numbered onboarding routes, RevenueCat screen 17 and subscription management, and the prayer-time notification permission request. Existing Home, Chat, Daily, Settings, and privacy-copy updates remain in the combined app.
+- The original `Main App` checkout's uncommitted Home, Chat, and Daily edits are already present in the merged history. Its older Settings version was superseded by the routed onboarding and subscription changes; the original worktree is preserved until local synchronization.
+- Validation: Git merged without conflicts; TypeScript parsed all 59 source files with zero syntax errors, and Git found no whitespace errors. Phone appearance, notification permission, and purchases remain for owner verification.
+- User explicitly requested that the latest app work be merged into `main`.
+
+### Request iOS notification permission at prayer-time onboarding — 2026-09-29
+
+- Added the SDK 57 `expo-notifications` dependency and request alert permission when the user taps Save prayer time on onboarding screen 10. Declining permission or a request failure does not block the flow; Skip for now does not request it.
+- Added a short disclosure on the prayer-time screen that permission is requested on iPhone and no reminders are sent. No notification is scheduled, sent, or registered for push delivery.
+- Affected files: onboarding flow, prayer-time screen, package manifest and lockfile. Validation: Expo lint passed; TypeScript passed with the unrelated CSS side-effect import check disabled. Standard TypeScript currently reports the existing missing declaration for `settings-theme.css`. Native permission UI and appearance remain for owner verification in a new build.
+- Branch: `codex/notification-permission`; PR targets `codex/native-onboarding`. Merging remains with the owner.
+
+### Resolve RevenueCat PR #6 merge conflict with 16-route onboarding — 2026-09-29
+
+- Merged `codex/native-onboarding` after PR #5, kept both branches' history, and moved the RevenueCat paywall handoff into the new screen 17 route. The final benefits screen now saves paywall progress instead of completing onboarding; purchase, restore, or dashboard-enabled dismissal still leads to Home.
+- Kept the old onboarding URL as the refactor's compatibility entry, and retained RevenueCat setup and Settings Customer Center changes. The separate HTML preview remains unchanged because this is a native route integration fix.
+- Validation: local TypeScript and targeted ESLint passed; Git conflict markers and whitespace checks passed. Native purchase and appearance remain for owner verification.
+- Branch: `codex/revenuecat-paywall`; update [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Record RevenueCat PR handoff — 2026-09-28
+
+- Added the created PR #6 link and existing implementation commit hashes to the RevenueCat change log. The PR targets `codex/native-onboarding` so it contains only the subscription work layered on the 16-screen onboarding flow.
+- Validation: documentation-only update; the implementation's TypeScript, Expo lint, state checks, and HTML inline-script syntax were already recorded below. Native purchases remain for owner verification.
+- PR: [#6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Configure Apple public RevenueCat SDK key for production — 2026-09-28
+
+- Added the owner-provided Apple public SDK key to the EAS production build profile. The development profile continues to use the separate Test Store key, and no secret REST API key was added to the app.
+- Updated the setup guide to identify the configured release key and the remaining RevenueCat app and bundle-ID match check.
+- Validation: static configuration and Git whitespace checks passed. RevenueCat dashboard ownership and native purchases remain for the owner to verify.
+- Commit: `5c8c7ea`. Branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Integrate RevenueCat onboarding paywall and subscription management — 2026-09-28
+
+- Installed the RevenueCat Purchases and UI SDKs plus Expo development client. Configured the provided Test Store key for development and required an Apple public SDK key for production builds.
+- Added the current RevenueCat offering as onboarding screen 17 after the existing benefit screen. Dashboard close-button configuration controls soft dismissal; purchase and restore confirm `talkjesus_pro`. Saved progress resumes the paywall, while users already in Home remain admitted.
+- Added Customer Center access in Settings, a retry and restore surface for paywall errors, and a dashboard setup guide for `monthly`, `yearly`, the entitlement, offering, and paywall. The separate local HTML demo has a matching Settings entry that states purchases are iPhone-only; that file is outside this Git repository.
+- Validation: TypeScript, Expo lint, Git whitespace, HTML inline-script syntax, and existing onboarding/model state checks passed. Native purchase presentation and dashboard configuration remain for the owner to verify. Original checkout's uncommitted files were preserved in a separate worktree.
+- Commit: `7ddcf69`. Dedicated branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Resolve PR #5 conflict with native onboarding — 2026-09-28
+
+- Merged the latest `codex/native-onboarding` base into `codex/onboarding-16-routes` and preserved both branches' commit-log entries. The base branch's Home, Chat, Daily, Settings, and instruction updates merged without changing the 16 onboarding routes.
+- Validation: TypeScript and Expo lint passed; Git reported no remaining conflict markers or whitespace errors. Phone routing and appearance remain for owner verification.
+- PR: [#5 — Split onboarding into 16 Expo Router screens](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging the PR remains with the owner.
+
+### Number onboarding route files by screen — 2026-09-28
+
+- Renamed all 16 visible onboarding route files to `screen-01-welcome.tsx` through `screen-16-benefits.tsx`, retaining their descriptive names. Updated the route map so saved progress, Back, and Continue still resolve to the right screen.
+- Kept Expo Router's required `_layout.tsx` name and added a small `index.tsx` entry redirect that preserves first-run resume and Settings replay. Screen content, assets, animation, and the archived paywall did not change.
+- Validation: TypeScript and Expo lint passed; no stale old screen paths remained in `src`. Phone routing and appearance remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Restore visible plan-preparation motion on screen 11 — 2026-09-28
+
+- Replaced the nearly symmetrical sun text glyph with a gold SVG sun whose rotation is visible, and made the loading line fill across its measured width. It now follows the HTML reference's continuous five-second turn and six-second eased fill while the existing preparation timer runs.
+- Kept reduced-motion behavior: the sun stays still and the line changes state when preparation completes. No screen copy, plan logic, route behavior, assets, or HTML changed.
+- Validation: TypeScript and Expo lint passed; iPhone appearance and motion remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Link the onboarding route refactor PR — 2026-09-28
+
+- Recorded [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5) and the implementation commit `293cedb` for the 16-route onboarding split. This documentation update changes no app behavior.
+- Validation: the implementation commit passed TypeScript and Expo lint; no checks were needed for this link-only update. iPhone review remains with the owner.
+- Branch: `codex/onboarding-16-routes`; merging remains with the owner.
+
+### Split the 16-screen onboarding into Expo Router routes — 2026-09-28
+
+- Moved each visible onboarding screen into its own route under `src/app/Screens/Onboarding/`, with shared visual controls and flow actions outside the route directory. The old onboarding URL is now a compatibility entry.
+- Kept the saved `step` and `benefitSeen` format, required choices, optional skips, Back behavior, six-second preparation, plan export, restart, Settings replay, and subscription-free Home handoff. Route changes wait for the draft write, and a failed write restores the prior screen.
+- Updated app entry, incomplete-user routing, and status-bar handling for the new routes. Screen copy, assets, HTML reference, and archived membership screen remain unchanged.
+- Validation: TypeScript and Expo lint passed after generating the route files; source review covered all 16 route mappings and the flow actions. iPhone appearance and interactions remain for owner verification.
+- Implementation commit: `293cedb`; dedicated branch `codex/onboarding-16-routes`, based on `codex/native-onboarding`; [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Resolve PR #4 conflict with updates-2 — 2026-09-28
+
+- Merged `updates-2` into `codex/native-onboarding` to clear the PR's conflict. Preserved both branches' commit-log entries and the base branch's Home, Chat, Daily, Settings, and instruction updates; the onboarding flow stays as implemented in this PR.
+- Validation: Expo lint passed. TypeScript passed with `--noUncheckedSideEffectImports false`; the default check reports TS2882 for the existing `src/components/settings-theme.web.tsx` CSS side-effect import. Native phone appearance remains for owner verification.
+- PR: [#4 — Convert HTML onboarding into native Expo flow](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/4). Merging the PR remains with the owner.
+
+### Remove onboarding paywall and require choice before Continue — 2026-09-28
+
+- Archived the original native screen 17 membership JSX and informational actions in `docs/archive/onboarding-screen-17-membership.md`, then removed the paywall from the active Expo onboarding. Screen 16 now finishes into Home without a subscription, and progress shows 16 screens.
+- Restored saved drafts from the removed paywall to the final benefit screen, removed the unused membership selection from new draft state, and kept Save my starting path and Start again on the plan screen.
+- Continue now waits for a selected answer on every choice screen, including gender and age. Prefer not to say counts as a selection; the existing Skip for now actions remain available. The HTML reference and unrelated uncommitted app edits remain unchanged.
+- Validation: TypeScript and Expo lint passed; nine model and onboarding-flow tests passed, including removed-paywall resume. Phone appearance and interaction remain for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused flow change. Merging remains with the owner.
+
+### Match onboarding screen 16 benefit layout to HTML reference — 2026-09-28
+
+- Matched the native benefit screen to the supplied HTML reference with centered heading and intro, larger avatar and paper conversation bubbles, and three benefit rows with 48 px colored icon tiles, correct icon colors, chat dots, separators, typography, and spacing.
+- Reused existing inline SVG icons and bundled artwork; no generated or replacement assets. Screen wording, navigation, and the HTML source remain unchanged.
+- Validation: TypeScript and Expo lint passed; owner will review appearance on iPhone.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused visual fix. Merging remains with the owner.
+
+### Correct onboarding story heading and remove its subtitle — 2026-09-28
+
+- Removed “Illustrative stories for this experience.” from screen 13 while keeping both story cards and portraits unchanged.
+- Made the screen 13 heading use a real line break. Corrected four other onboarding headings with the same literal `\n` rendering issue, without changing their wording.
+- Validation: TypeScript and Expo lint passed; source check found no remaining JSX title attributes with literal newline escapes. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused copy and layout fix. Merging remains with the owner.
+
+### Remove unsupported SVG accessibility prop from onboarding icons — 2026-09-28
+
+- Removed `accessibilityElementsHidden` from the decorative onboarding SVG icons because `react-native-svg` forwards it to the web DOM and React reports an invalid-prop error.
+- The choice text remains the accessible label. No image, screen copy, or navigation behavior changed.
+- Validation: no remaining uses of the prop in `src`; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
+### Fix paper textures overflowing onboarding cards — 2026-09-28
+
+- Constrained cream and blue paper artwork to each onboarding card and chat bubble. This fixes the source-size textures covering neighboring text in Expo web and keeps option icons above the paper.
+- Kept the original PNGs and screen content. Updated the chat preview shadow on web to avoid the deprecated shadow-style warning while retaining native shadows.
+- Validation: inspected the welcome conversation and goal choice cards in Expo web; TypeScript and Expo lint passed. Phone appearance remains for owner verification.
+- Branch: `codex/native-onboarding`; update PR #4 with this focused fix. Merging remains with the owner.
+
+### Rebuild the HTML onboarding as a native 17-screen flow — 2026-09-28
+
+- Replaced the three-slide Expo introduction with the 17-screen HTML sequence, including its choices, plan, preview conversations, illustrative graph and stories, membership preview, and subscription-free route to Home.
+- Added saved onboarding progress and older-data normalization without changing existing conversations. Bundled the existing Sarah and Daniel portrait files, loaded DM Sans 600, and added Expo Sharing for the JSON starting-path export.
+- Kept `Extras/html/Onboarding.html` unchanged. Adapted only browser/standalone wording for the native app; reminders and purchases remain unconnected.
+- Validation: TypeScript and ESLint passed; eight focused state and plan tests passed. Native phone appearance and the share sheet remain for owner verification.
+- Dedicated branch: `codex/native-onboarding`; open a feature PR targeting `updates-2` so earlier uncommitted changes remain separate. Do not merge without owner instruction.
+
 ### Correct misleading claims across the app — 2026-09-28
 
 - Audited Home, Chat, Daily, Settings, onboarding, history, the Coming Soon page, and the app's chat/storage paths against visible copy.

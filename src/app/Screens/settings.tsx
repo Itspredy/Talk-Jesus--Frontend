@@ -17,6 +17,7 @@ import { colors, fonts } from "@/components/theme";
 import { useFeedback } from "@/components/feedback";
 import { clearLocalData, commit, useAppStore } from "@/state/app-store";
 import type { Settings as Preferences } from "@/state/model";
+import { openCustomerCenter } from "@/services/revenuecat";
 
 function Row({
   icon,
@@ -202,12 +203,30 @@ export default function Settings() {
             }}
           />
         </Row>
+        <Copy style={s.label}>SUBSCRIPTION</Copy>
+        <Row
+          icon="star"
+          title="Manage subscription"
+          detail="Purchases, restore, and support"
+          onPress={() => {
+            void openCustomerCenter().catch((cause) =>
+              toast(cause instanceof Error ? cause.message : "Subscription management is unavailable. Try again."),
+            );
+          }}
+        >
+          <Icon name="chevron-right" size={17} />
+        </Row>
         <Copy style={s.label}>ABOUT & PRIVACY</Copy>
         <Row
           icon="star"
           title="Replay introduction"
           detail="View the first-run experience"
-          onPress={() => router.push("/Screens/onboarding")}
+          onPress={() =>
+            router.push({
+              pathname: "/Screens/Onboarding",
+              params: { replay: "1" },
+            })
+          }
         >
           <Icon name="chevron-right" size={17} />
         </Row>
@@ -218,7 +237,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Privacy & AI transparency",
-              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. If the service is unavailable, your message remains available to retry. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
+              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. Apple and RevenueCat handle subscriptions and process purchase and anonymous customer identifiers. If the chat service is unavailable, your message remains available to retry. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
             })
           }
         >

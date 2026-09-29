@@ -4,6 +4,7 @@ import { useFonts } from "expo-font";
 import {
   DMSans_400Regular,
   DMSans_500Medium,
+  DMSans_600SemiBold,
   DMSans_700Bold,
 } from "@expo-google-fonts/dm-sans";
 import { LibreCaslonDisplay_400Regular } from "@expo-google-fonts/libre-caslon-display";
@@ -22,11 +23,13 @@ import { initialize, useAppStore } from "@/state/app-store";
 import { Copy, Button } from "@/components/ui";
 import { FeedbackProvider } from "@/components/feedback";
 import { colors } from "@/components/theme";
+import { initializeRevenueCat } from "@/services/revenuecat";
 
 function AppLayout() {
   const [fontsLoaded, fontError] = useFonts({
     DMSans_400Regular,
     DMSans_500Medium,
+    DMSans_600SemiBold,
     DMSans_700Bold,
     LibreCaslonDisplay_400Regular,
   });
@@ -36,10 +39,17 @@ function AppLayout() {
   const { width, height } = useWindowDimensions();
   useEffect(() => {
     void initialize();
+    // The onboarding paywall displays a retryable error if configuration fails.
+    void initializeRevenueCat().catch(() => {});
   }, []);
   useEffect(() => {
-    if (store.ready && !store.data.onboardingSeen && path !== "/Screens/onboarding")
-      router.replace("/Screens/onboarding");
+    if (
+      store.ready &&
+      !store.data.onboardingSeen &&
+      path !== "/Screens/onboarding" &&
+      !path.startsWith("/Screens/Onboarding")
+    )
+      router.replace("/Screens/Onboarding");
   }, [store.ready, store.data.onboardingSeen, path]);
   const desktop = Platform.OS === "web" && width > 500;
   return (
@@ -65,7 +75,13 @@ function AppLayout() {
         }}
       >
         <StatusBar
-          style={path === "/Screens/Home" || path === "/Screens/onboarding" ? "light" : "dark"}
+          style={
+            path === "/Screens/Home" ||
+            path === "/Screens/onboarding" ||
+            path.startsWith("/Screens/Onboarding")
+              ? "light"
+              : "dark"
+          }
         />
         {!fontsLoaded || !store.ready ? (
           <View
