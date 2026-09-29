@@ -13,6 +13,34 @@
 
 ## History
 
+### Resolve RevenueCat PR #6 merge conflict with 16-route onboarding — 2026-09-29
+
+- Merged `codex/native-onboarding` after PR #5, kept both branches' history, and moved the RevenueCat paywall handoff into the new screen 17 route. The final benefits screen now saves paywall progress instead of completing onboarding; purchase, restore, or dashboard-enabled dismissal still leads to Home.
+- Kept the old onboarding URL as the refactor's compatibility entry, and retained RevenueCat setup and Settings Customer Center changes. The separate HTML preview remains unchanged because this is a native route integration fix.
+- Validation: local TypeScript and targeted ESLint passed; Git conflict markers and whitespace checks passed. Native purchase and appearance remain for owner verification.
+- Branch: `codex/revenuecat-paywall`; update [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Record RevenueCat PR handoff — 2026-09-28
+
+- Added the created PR #6 link and existing implementation commit hashes to the RevenueCat change log. The PR targets `codex/native-onboarding` so it contains only the subscription work layered on the 16-screen onboarding flow.
+- Validation: documentation-only update; the implementation's TypeScript, Expo lint, state checks, and HTML inline-script syntax were already recorded below. Native purchases remain for owner verification.
+- PR: [#6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Configure Apple public RevenueCat SDK key for production — 2026-09-28
+
+- Added the owner-provided Apple public SDK key to the EAS production build profile. The development profile continues to use the separate Test Store key, and no secret REST API key was added to the app.
+- Updated the setup guide to identify the configured release key and the remaining RevenueCat app and bundle-ID match check.
+- Validation: static configuration and Git whitespace checks passed. RevenueCat dashboard ownership and native purchases remain for the owner to verify.
+- Commit: `5c8c7ea`. Branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Integrate RevenueCat onboarding paywall and subscription management — 2026-09-28
+
+- Installed the RevenueCat Purchases and UI SDKs plus Expo development client. Configured the provided Test Store key for development and required an Apple public SDK key for production builds.
+- Added the current RevenueCat offering as onboarding screen 17 after the existing benefit screen. Dashboard close-button configuration controls soft dismissal; purchase and restore confirm `talkjesus_pro`. Saved progress resumes the paywall, while users already in Home remain admitted.
+- Added Customer Center access in Settings, a retry and restore surface for paywall errors, and a dashboard setup guide for `monthly`, `yearly`, the entitlement, offering, and paywall. The separate local HTML demo has a matching Settings entry that states purchases are iPhone-only; that file is outside this Git repository.
+- Validation: TypeScript, Expo lint, Git whitespace, HTML inline-script syntax, and existing onboarding/model state checks passed. Native purchase presentation and dashboard configuration remain for the owner to verify. Original checkout's uncommitted files were preserved in a separate worktree.
+- Commit: `7ddcf69`. Dedicated branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
 ### Resolve PR #5 conflict with native onboarding — 2026-09-28
 
 - Merged the latest `codex/native-onboarding` base into `codex/onboarding-16-routes` and preserved both branches' commit-log entries. The base branch's Home, Chat, Daily, Settings, and instruction updates merged without changing the 16 onboarding routes.

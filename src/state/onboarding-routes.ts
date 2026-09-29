@@ -18,10 +18,11 @@ export const ONBOARDING_ROUTES = [
   "/Screens/Onboarding/screen-14-calm-preview",
   "/Screens/Onboarding/screen-15-personalized-preview",
   "/Screens/Onboarding/screen-16-benefits",
+  "/Screens/Onboarding/screen-17-paywall",
 ] as const;
 
 export function routeForStep(step: number) {
-  return ONBOARDING_ROUTES[Math.max(0, Math.min(15, step - 1))];
+  return ONBOARDING_ROUTES[Math.max(0, Math.min(16, step - 1))];
 }
 
 export function routeForDraft(draft: OnboardingDraft) {

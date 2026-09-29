@@ -23,6 +23,7 @@ import { initialize, useAppStore } from "@/state/app-store";
 import { Copy, Button } from "@/components/ui";
 import { FeedbackProvider } from "@/components/feedback";
 import { colors } from "@/components/theme";
+import { initializeRevenueCat } from "@/services/revenuecat";
 
 function AppLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -38,6 +39,8 @@ function AppLayout() {
   const { width, height } = useWindowDimensions();
   useEffect(() => {
     void initialize();
+    // The onboarding paywall displays a retryable error if configuration fails.
+    void initializeRevenueCat().catch(() => {});
   }, []);
   useEffect(() => {
     if (

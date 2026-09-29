@@ -51,6 +51,7 @@ type ScreenContext = {
   answer: (field: keyof OnboardingAnswers, value: string) => void;
   restart: () => void;
   exportPath: () => Promise<void>;
+  finish: () => Promise<void>;
 };
 const FlowContext = createContext<ScreenContext | null>(null);
 export function useOnboardingScreen() {
@@ -150,7 +151,7 @@ export function OnboardingFlow({
     if (question && !draft.answers[question.field]) return;
     if (draft.step === 10 && !prepared) return;
     if (draft.step === 14) {
-      if (draft.benefitSeen) void finish();
+      if (draft.benefitSeen) void go(15);
       else void go(14, true);
       return;
     }
@@ -285,6 +286,7 @@ export function OnboardingFlow({
         answer,
         restart,
         exportPath,
+        finish,
       }}
     >
       <KeyboardAvoidingView
@@ -318,7 +320,7 @@ export function OnboardingFlow({
             />
           </>
         )}
-        <View
+        {screen !== 17 && <View
           style={{
             flexDirection: "row",
             alignItems: "center",
@@ -371,7 +373,7 @@ export function OnboardingFlow({
           <Copy style={{ fontSize: 10, color: hero ? "white" : muted }}>
             {current} of {ONBOARDING_SCREEN_COUNT}
           </Copy>
-        </View>
+        </View>}
         <ScrollView
           key={`${draft.step}-${draft.benefitSeen}`}
           contentInsetAdjustmentBehavior="automatic"
@@ -385,7 +387,7 @@ export function OnboardingFlow({
         >
           <Content />
         </ScrollView>
-        <View
+        {screen !== 17 && <View
           style={{
             paddingHorizontal: 23,
             paddingTop: 12,
@@ -406,7 +408,7 @@ export function OnboardingFlow({
                         : "Preparing your plan…"
                       : draft.step === 14
                         ? draft.benefitSeen
-                          ? "Continue to app →"
+                          ? "See subscription options →"
                           : "Get started"
                         : "Continue"
               }
@@ -470,7 +472,7 @@ export function OnboardingFlow({
               </Copy>
             )}
           </>
-        </View>
+        </View>}
         {modal && <InfoModal {...modal} onClose={() => setModal(null)} />}
       </KeyboardAvoidingView>
     </FlowContext.Provider>
