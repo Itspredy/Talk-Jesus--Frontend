@@ -13,6 +13,13 @@
 
 ## History
 
+### Resolve RevenueCat PR #6 merge conflict with 16-route onboarding — 2026-09-29
+
+- Merged `codex/native-onboarding` after PR #5, kept both branches' history, and moved the RevenueCat paywall handoff into the new screen 17 route. The final benefits screen now saves paywall progress instead of completing onboarding; purchase, restore, or dashboard-enabled dismissal still leads to Home.
+- Kept the old onboarding URL as the refactor's compatibility entry, and retained RevenueCat setup and Settings Customer Center changes. The separate HTML preview remains unchanged because this is a native route integration fix.
+- Validation: local TypeScript and targeted ESLint passed; Git conflict markers and whitespace checks passed. Native purchase and appearance remain for owner verification.
+- Branch: `codex/revenuecat-paywall`; update [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
 ### Record RevenueCat PR handoff — 2026-09-28
 
 - Added the created PR #6 link and existing implementation commit hashes to the RevenueCat change log. The PR targets `codex/native-onboarding` so it contains only the subscription work layered on the 16-screen onboarding flow.
@@ -33,6 +40,40 @@
 - Added Customer Center access in Settings, a retry and restore surface for paywall errors, and a dashboard setup guide for `monthly`, `yearly`, the entitlement, offering, and paywall. The separate local HTML demo has a matching Settings entry that states purchases are iPhone-only; that file is outside this Git repository.
 - Validation: TypeScript, Expo lint, Git whitespace, HTML inline-script syntax, and existing onboarding/model state checks passed. Native purchase presentation and dashboard configuration remain for the owner to verify. Original checkout's uncommitted files were preserved in a separate worktree.
 - Commit: `7ddcf69`. Dedicated branch: `codex/revenuecat-paywall`; [PR #6 — Integrate RevenueCat onboarding paywall](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/6). Merging remains with the owner.
+
+### Resolve PR #5 conflict with native onboarding — 2026-09-28
+
+- Merged the latest `codex/native-onboarding` base into `codex/onboarding-16-routes` and preserved both branches' commit-log entries. The base branch's Home, Chat, Daily, Settings, and instruction updates merged without changing the 16 onboarding routes.
+- Validation: TypeScript and Expo lint passed; Git reported no remaining conflict markers or whitespace errors. Phone routing and appearance remain for owner verification.
+- PR: [#5 — Split onboarding into 16 Expo Router screens](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging the PR remains with the owner.
+
+### Number onboarding route files by screen — 2026-09-28
+
+- Renamed all 16 visible onboarding route files to `screen-01-welcome.tsx` through `screen-16-benefits.tsx`, retaining their descriptive names. Updated the route map so saved progress, Back, and Continue still resolve to the right screen.
+- Kept Expo Router's required `_layout.tsx` name and added a small `index.tsx` entry redirect that preserves first-run resume and Settings replay. Screen content, assets, animation, and the archived paywall did not change.
+- Validation: TypeScript and Expo lint passed; no stale old screen paths remained in `src`. Phone routing and appearance remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Restore visible plan-preparation motion on screen 11 — 2026-09-28
+
+- Replaced the nearly symmetrical sun text glyph with a gold SVG sun whose rotation is visible, and made the loading line fill across its measured width. It now follows the HTML reference's continuous five-second turn and six-second eased fill while the existing preparation timer runs.
+- Kept reduced-motion behavior: the sun stays still and the line changes state when preparation completes. No screen copy, plan logic, route behavior, assets, or HTML changed.
+- Validation: TypeScript and Expo lint passed; iPhone appearance and motion remain for owner verification.
+- Branch: `codex/onboarding-16-routes`; update [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
+
+### Link the onboarding route refactor PR — 2026-09-28
+
+- Recorded [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5) and the implementation commit `293cedb` for the 16-route onboarding split. This documentation update changes no app behavior.
+- Validation: the implementation commit passed TypeScript and Expo lint; no checks were needed for this link-only update. iPhone review remains with the owner.
+- Branch: `codex/onboarding-16-routes`; merging remains with the owner.
+
+### Split the 16-screen onboarding into Expo Router routes — 2026-09-28
+
+- Moved each visible onboarding screen into its own route under `src/app/Screens/Onboarding/`, with shared visual controls and flow actions outside the route directory. The old onboarding URL is now a compatibility entry.
+- Kept the saved `step` and `benefitSeen` format, required choices, optional skips, Back behavior, six-second preparation, plan export, restart, Settings replay, and subscription-free Home handoff. Route changes wait for the draft write, and a failed write restores the prior screen.
+- Updated app entry, incomplete-user routing, and status-bar handling for the new routes. Screen copy, assets, HTML reference, and archived membership screen remain unchanged.
+- Validation: TypeScript and Expo lint passed after generating the route files; source review covered all 16 route mappings and the flow actions. iPhone appearance and interactions remain for owner verification.
+- Implementation commit: `293cedb`; dedicated branch `codex/onboarding-16-routes`, based on `codex/native-onboarding`; [PR #5](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/5). Merging remains with the owner.
 
 ### Resolve PR #4 conflict with updates-2 — 2026-09-28
 

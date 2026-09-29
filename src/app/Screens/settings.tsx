@@ -221,7 +221,12 @@ export default function Settings() {
           icon="star"
           title="Replay introduction"
           detail="View the first-run experience"
-          onPress={() => router.push("/Screens/onboarding")}
+          onPress={() =>
+            router.push({
+              pathname: "/Screens/Onboarding",
+              params: { replay: "1" },
+            })
+          }
         >
           <Icon name="chevron-right" size={17} />
         </Row>
