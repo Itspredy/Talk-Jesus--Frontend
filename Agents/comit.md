@@ -18,7 +18,7 @@
 - Added one source of truth for the hosted Privacy Policy, Privacy Choices, Terms of Use, and Support URLs. Settings now has accessible external links for all four destinations.
 - Onboarding screen 17 now shows Terms, Privacy, and Support before the user opens the RevenueCat paywall, alongside the existing restore action. The RevenueCat dashboard setup guide records the Terms and Privacy links that must also be set on the purchase screen. The matching Settings links were added to the separate HTML demo, which is outside this Git repository.
 - Validation: the three changed TypeScript files parsed with zero syntax errors; the HTML document and inline JavaScript parsed; `git diff --check` passed. Full TypeScript and Expo lint remain blocked by existing generated route-type mismatches and missing local RevenueCat packages. Native purchase/link presentation remains for owner verification.
-- Branch: `updates-3`; PR pending. Do not merge without owner instruction.
+- Implementation commit: `488c0da`. Branch: `updates-3`; [PR #9 — Updates](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/9). Do not merge without owner instruction.
 
 ### Merge latest app branches into main — 2026-09-29
 
