@@ -18,6 +18,7 @@ import { useFeedback } from "@/components/feedback";
 import { clearLocalData, commit, useAppStore } from "@/state/app-store";
 import type { Settings as Preferences } from "@/state/model";
 import { openCustomerCenter } from "@/services/revenuecat";
+import { legalLinks, openLegalLink } from "@/services/legal-links";
 
 function Row({
   icon,
@@ -25,12 +26,14 @@ function Row({
   detail,
   children,
   onPress,
+  role = "button",
 }: {
   icon: Parameters<typeof Icon>[0]["name"];
   title: string;
   detail?: string;
   children?: ReactNode;
   onPress?: () => void;
+  role?: "button" | "link";
 }) {
   const content = (
     <>
@@ -48,7 +51,7 @@ function Row({
   );
   return onPress ? (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={role}
       accessibilityLabel={title}
       onPress={onPress}
       style={s.row}
@@ -64,6 +67,9 @@ export default function Settings() {
   const { toast, show } = useFeedback();
   const inset = useSafeAreaInsets();
   const [time, setTime] = useState(data.settings.reminderTime);
+  function openSite(url: (typeof legalLinks)[keyof typeof legalLinks]) {
+    void openLegalLink(url).catch(() => toast("Could not open the page. Please try again."));
+  }
   async function change(update: Partial<Preferences>, reminder = false) {
     try {
       await commit((current) => ({
@@ -242,6 +248,18 @@ export default function Settings() {
           }
         >
           <Icon name="chevron-right" size={17} />
+        </Row>
+        <Row icon="shield" title="Privacy Policy" detail="How information is handled" role="link" onPress={() => openSite(legalLinks.privacy)}>
+          <Icon name="external-link" size={17} />
+        </Row>
+        <Row icon="sliders" title="Privacy Choices" detail="Your data options" role="link" onPress={() => openSite(legalLinks.choices)}>
+          <Icon name="external-link" size={17} />
+        </Row>
+        <Row icon="file-text" title="Terms of Use" detail="Subscription and app terms" role="link" onPress={() => openSite(legalLinks.terms)}>
+          <Icon name="external-link" size={17} />
+        </Row>
+        <Row icon="help-circle" title="Support" detail="Purchases and app help" role="link" onPress={() => openSite(legalLinks.support)}>
+          <Icon name="external-link" size={17} />
         </Row>
         <Row icon="info" title="App version" detail="Current version">
           <Copy style={{ fontSize: 12 }}>1.0.0</Copy>
