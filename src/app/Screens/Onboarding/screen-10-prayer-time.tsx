@@ -137,6 +137,12 @@ function ScreenContent() {
           </Copy>
         </View>
       </View>
+      <Copy
+        style={{ textAlign: "center", fontSize: 11, color: muted, marginTop: 10 }}
+      >
+        Saving your time asks for notification permission on iPhone. No
+        reminders are sent yet.
+      </Copy>
     </>
   );
 }
