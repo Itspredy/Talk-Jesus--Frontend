@@ -13,6 +13,12 @@
 
 ## History
 
+### Record approved scope and owner-only merge workflow — 2026-09-29
+
+- Updated root `AGENTS.md` and `Agents/CLAUDE.md` to require a stated edit scope and user approval before any additional code, copy, UI, behavior, removal, or refactor outside an explicit implementation request or approved plan. Agents must review diffs for unintended changes.
+- Made the handoff rule explicit: commit and push to a working branch, open a PR for the user, and leave the merge to the user. This documents the owner's instruction for the current read-aloud feature and future work.
+- Validation: documentation diff and Git whitespace check passed. No app code or HTML changed in this commit. Branch: `codex/chat-read-aloud`; PR to be opened. Do not merge.
+
 ### Keep speaker and saved-heart tap areas separate — 2026-09-29
 
 - Narrowed only the facing sides of the two Chat reply buttons' invisible tap padding. Their visible spacing, saved-heart action, speaker action, and labels are unchanged; the tap areas no longer extend into one another across the seven-point gap.
