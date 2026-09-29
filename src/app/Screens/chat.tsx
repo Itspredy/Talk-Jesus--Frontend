@@ -11,6 +11,7 @@ import {
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import * as Clipboard from "expo-clipboard";
+import * as Speech from "expo-speech";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { art, colors, fonts } from "@/components/theme";
@@ -26,6 +27,8 @@ import {
 } from "@/state/app-store";
 import { WebStatus } from "@/components/web-status";
 import { AssistantText } from "@/components/assistant-text";
+import { ReadResponseButton } from "@/components/read-response-button";
+import { spokenTextFromMarkdown } from "@/components/spoken-text";
 
 const suggestions = [
   "It’s hard to pray",
@@ -43,6 +46,14 @@ export default function Chat() {
   const { show, toast } = useFeedback();
   const inset = useSafeAreaInsets();
   const scroll = useRef<ScrollView>(null);
+  const speechRequest = useRef(0);
+  const activeSpeech = useRef<{ threadId: string; messageId: string } | null>(
+    null,
+  );
+  const [speakingMessage, setSpeakingMessage] = useState<{
+    threadId: string;
+    messageId: string;
+  } | null>(null);
   const thread = data.conversations.find((item) => item.id === data.activeId);
   const [busyThreads, setBusyThreads] = useState<Set<string>>(() => new Set());
   const busy = !!thread && busyThreads.has(thread.id);
@@ -52,9 +63,63 @@ export default function Chat() {
         toast("Your conversation could not be loaded."),
       );
   }, [thread, toast]);
+  useEffect(() => {
+    return () => {
+      speechRequest.current += 1;
+      activeSpeech.current = null;
+      void Speech.stop().catch(() => undefined);
+    };
+  }, [thread?.id]);
   const pending = thread?.messages.some(
     (message) => message.status === "pending",
   );
+  function stopReading() {
+    speechRequest.current += 1;
+    activeSpeech.current = null;
+    setSpeakingMessage(null);
+    void Speech.stop().catch(() => toast("Unable to stop reading."));
+  }
+  async function toggleReadResponse(messageId: string, text: string) {
+    if (!thread) return;
+    if (
+      activeSpeech.current?.threadId === thread.id &&
+      activeSpeech.current.messageId === messageId
+    ) {
+      stopReading();
+      return;
+    }
+
+    const request = ++speechRequest.current;
+    activeSpeech.current = null;
+    setSpeakingMessage(null);
+    try {
+      await Speech.stop();
+      if (speechRequest.current !== request) return;
+      const spokenText = spokenTextFromMarkdown(text);
+      if (!spokenText) return;
+
+      activeSpeech.current = { threadId: thread.id, messageId };
+      setSpeakingMessage({ threadId: thread.id, messageId });
+      const finish = (failed = false) => {
+        if (speechRequest.current !== request) return;
+        activeSpeech.current = null;
+        setSpeakingMessage(null);
+        if (failed) toast("Unable to read this response aloud.");
+      };
+      Speech.speak(spokenText, {
+        rate: data.settings.speed,
+        onDone: () => finish(),
+        onStopped: () => finish(),
+        onError: () => finish(true),
+      });
+    } catch {
+      if (speechRequest.current === request) {
+        activeSpeech.current = null;
+        setSpeakingMessage(null);
+        toast("Unable to read this response aloud.");
+      }
+    }
+  }
   async function submit(text = thread?.draft ?? "", retryId?: string) {
     if (!thread || busy || pending) return;
     const originId = thread.id;
@@ -77,6 +142,7 @@ export default function Chat() {
   }
   async function newThread() {
     try {
+      stopReading();
       await startNewConversation();
     } catch {
       toast("The new conversation could not be saved.");
@@ -279,6 +345,17 @@ export default function Chat() {
                       minute: "2-digit",
                     })}
                   </Copy>
+                  {message.sender === "jesus" && !!message.text.trim() && (
+                    <ReadResponseButton
+                      speaking={
+                        speakingMessage?.threadId === thread.id &&
+                        speakingMessage.messageId === message.id
+                      }
+                      onPress={() => {
+                        void toggleReadResponse(message.id, message.text);
+                      }}
+                    />
+                  )}
                   {message.sender === "user" ? (
                     <Copy style={{ color: colors.blueDark, fontSize: 9 }}>
                       {message.status === "pending"

@@ -13,6 +13,14 @@
 
 ## History
 
+### Add read aloud controls to Jesus replies — 2026-09-29
+
+- Added a warm outlined speaker button beside the timestamp and saved heart on each Jesus reply in Chat. It changes to a stop icon and briefly scales and changes color while the device reads that reply through `expo-speech`; reduced-motion settings disable the transition.
+- Starting another reply stops the first. Tapping the active reply stops it, and changing or leaving the conversation stops playback. Spoken text has its own markdown cleanup so the existing reply renderer remains unchanged.
+- Matched the icon transition in the separate `../Extras/html/talk-to-jesus-mvp.html` browser preview, which is outside this Git repository. Existing chat copy, the saved-heart control, and the voice call control remain unchanged.
+- Validation: focused ESLint passed for the changed TypeScript files; the HTML and inline JavaScript parsed; Git whitespace check passed. Full typecheck and Expo lint still report the existing onboarding route-type and missing local RevenueCat package errors. iPhone audio, silent-mode behavior, and appearance remain for owner review.
+- Branch: `codex/chat-read-aloud`; dedicated PR to be opened. Do not merge without owner instruction.
+
 ### Add hosted legal and support links — 2026-09-29
 
 - Added one source of truth for the hosted Privacy Policy, Privacy Choices, Terms of Use, and Support URLs. Settings now has accessible external links for all four destinations.
