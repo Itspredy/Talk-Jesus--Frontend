@@ -3,18 +3,25 @@ import Animated, { useReducedMotion } from "react-native-reanimated";
 import { Icon } from "./ui";
 
 export function ReadResponseButton({
-  speaking,
+  status,
   onPress,
 }: {
-  speaking: boolean;
+  status: "idle" | "speaking" | "paused";
   onPress: () => void;
 }) {
   const reducedMotion = useReducedMotion();
+  const speaking = status === "speaking";
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={speaking ? "Stop reading" : "Read response aloud"}
+      accessibilityLabel={
+        speaking
+          ? "Stop reading"
+          : status === "paused"
+            ? "Resume reading"
+            : "Read response aloud"
+      }
       accessibilityState={{ selected: speaking }}
       hitSlop={10}
       onPress={onPress}
@@ -24,6 +31,7 @@ export function ReadResponseButton({
         style={[
           styles.button,
           speaking && styles.speaking,
+          status === "paused" && styles.paused,
           {
             transform: [{ scale: speaking ? 1.08 : 1 }],
             transitionProperty: ["backgroundColor", "borderColor", "transform"],
@@ -33,9 +41,9 @@ export function ReadResponseButton({
         ]}
       >
         <Icon
-          name={speaking ? "square" : "volume-2"}
+          name={speaking ? "square" : status === "paused" ? "play" : "volume-2"}
           size={13}
-          color={speaking ? "#8a501e" : "#8b663f"}
+          color={status === "idle" ? "#8b663f" : "#8a501e"}
         />
       </Animated.View>
     </Pressable>
@@ -57,5 +65,9 @@ const styles = StyleSheet.create({
   speaking: {
     borderColor: "rgba(201,139,50,.48)",
     backgroundColor: "rgba(245,211,159,.66)",
+  },
+  paused: {
+    borderColor: "rgba(201,139,50,.48)",
+    backgroundColor: "rgba(255,248,233,.72)",
   },
 });

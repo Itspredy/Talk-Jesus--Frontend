@@ -13,6 +13,13 @@
 
 ## History
 
+### Pause read aloud while composing and resume at the same position — 2026-09-29
+
+- Focusing or editing the Chat message field now pauses an active spoken Jesus reply through `expo-speech`. The reply's button changes to a play icon with a Resume reading label; tapping it resumes the paused utterance from its current position. Starting a different reply still begins that reply from the start, and leaving the conversation still stops playback.
+- Added the matching focus, input, paused button, and resume behavior to the separate `../Extras/html/talk-to-jesus-mvp.html` preview. Existing chat copy and saved response controls remain unchanged.
+- Validation: focused ESLint passed; no TypeScript errors were reported in the changed feature files; the HTML and inline JavaScript parsed; Git whitespace check passed. The full project TypeScript check still reports existing onboarding route-type and missing local RevenueCat package errors. Physical iPhone audio and appearance remain for owner review.
+- Branch: `codex/chat-read-aloud`; dedicated PR remains to be opened. Do not merge without owner instruction.
+
 ### Add read aloud controls to Jesus replies — 2026-09-29
 
 - Added a warm outlined speaker button beside the timestamp and saved heart on each Jesus reply in Chat. It changes to a stop icon and briefly scales and changes color while the device reads that reply through `expo-speech`; reduced-motion settings disable the transition.

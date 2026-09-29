@@ -47,12 +47,16 @@ export default function Chat() {
   const inset = useSafeAreaInsets();
   const scroll = useRef<ScrollView>(null);
   const speechRequest = useRef(0);
-  const activeSpeech = useRef<{ threadId: string; messageId: string } | null>(
-    null,
-  );
+  const activeSpeech = useRef<{
+    threadId: string;
+    messageId: string;
+    paused: boolean;
+  } | null>(null);
+  const pauseRequest = useRef<Promise<void> | null>(null);
   const [speakingMessage, setSpeakingMessage] = useState<{
     threadId: string;
     messageId: string;
+    paused: boolean;
   } | null>(null);
   const thread = data.conversations.find((item) => item.id === data.activeId);
   const [busyThreads, setBusyThreads] = useState<Set<string>>(() => new Set());
@@ -67,6 +71,7 @@ export default function Chat() {
     return () => {
       speechRequest.current += 1;
       activeSpeech.current = null;
+      pauseRequest.current = null;
       void Speech.stop().catch(() => undefined);
     };
   }, [thread?.id]);
@@ -76,21 +81,60 @@ export default function Chat() {
   function stopReading() {
     speechRequest.current += 1;
     activeSpeech.current = null;
+    pauseRequest.current = null;
     setSpeakingMessage(null);
     void Speech.stop().catch(() => toast("Unable to stop reading."));
   }
+  function pauseReading() {
+    const current = activeSpeech.current;
+    if (!current || current.paused) return;
+    const request = speechRequest.current;
+    current.paused = true;
+    setSpeakingMessage({ ...current });
+    const pending = Speech.pause();
+    pauseRequest.current = pending;
+    void pending.then(
+      () => {
+        if (pauseRequest.current === pending) pauseRequest.current = null;
+      },
+      () => {
+        if (pauseRequest.current === pending) pauseRequest.current = null;
+        if (speechRequest.current !== request || activeSpeech.current !== current)
+          return;
+        current.paused = false;
+        setSpeakingMessage({ ...current });
+        toast("Unable to pause reading.");
+      },
+    );
+  }
   async function toggleReadResponse(messageId: string, text: string) {
     if (!thread) return;
-    if (
-      activeSpeech.current?.threadId === thread.id &&
-      activeSpeech.current.messageId === messageId
-    ) {
+    const current = activeSpeech.current;
+    if (current?.threadId === thread.id && current.messageId === messageId) {
+      if (current.paused) {
+        const request = speechRequest.current;
+        try {
+          if (pauseRequest.current) await pauseRequest.current;
+          if (speechRequest.current !== request || activeSpeech.current !== current)
+            return;
+          await Speech.resume();
+          if (speechRequest.current !== request || activeSpeech.current !== current)
+            return;
+          current.paused = false;
+          setSpeakingMessage({ ...current });
+        } catch {
+          if (speechRequest.current === request && activeSpeech.current === current)
+            toast("Unable to resume reading.");
+        }
+        return;
+      }
       stopReading();
       return;
     }
 
     const request = ++speechRequest.current;
     activeSpeech.current = null;
+    pauseRequest.current = null;
     setSpeakingMessage(null);
     try {
       await Speech.stop();
@@ -98,8 +142,8 @@ export default function Chat() {
       const spokenText = spokenTextFromMarkdown(text);
       if (!spokenText) return;
 
-      activeSpeech.current = { threadId: thread.id, messageId };
-      setSpeakingMessage({ threadId: thread.id, messageId });
+      activeSpeech.current = { threadId: thread.id, messageId, paused: false };
+      setSpeakingMessage({ ...activeSpeech.current });
       const finish = (failed = false) => {
         if (speechRequest.current !== request) return;
         activeSpeech.current = null;
@@ -108,6 +152,17 @@ export default function Chat() {
       };
       Speech.speak(spokenText, {
         rate: data.settings.speed,
+        onStart: () => {
+          const current = activeSpeech.current;
+          if (speechRequest.current !== request || !current?.paused) return;
+          void Speech.pause().catch(() => {
+            if (speechRequest.current !== request || activeSpeech.current !== current)
+              return;
+            current.paused = false;
+            setSpeakingMessage({ ...current });
+            toast("Unable to pause reading.");
+          });
+        },
         onDone: () => finish(),
         onStopped: () => finish(),
         onError: () => finish(true),
@@ -347,9 +402,13 @@ export default function Chat() {
                   </Copy>
                   {message.sender === "jesus" && !!message.text.trim() && (
                     <ReadResponseButton
-                      speaking={
+                      status={
                         speakingMessage?.threadId === thread.id &&
                         speakingMessage.messageId === message.id
+                          ? speakingMessage.paused
+                            ? "paused"
+                            : "speaking"
+                          : "idle"
                       }
                       onPress={() => {
                         void toggleReadResponse(message.id, message.text);
@@ -546,7 +605,9 @@ export default function Chat() {
               placeholder="Message Jesus..."
               placeholderTextColor="#8c796a"
               value={thread?.draft ?? ""}
+              onFocus={pauseReading}
               onChangeText={(text) => {
+                pauseReading();
                 if (thread)
                   void setDraft(thread.id, text).catch(() => undefined);
               }}
