@@ -426,7 +426,7 @@ export default function Chat() {
                   ) : (
                     <Pressable
                       accessibilityRole="button"
-                      hitSlop={12}
+                      hitSlop={{ top: 12, bottom: 12, left: 3, right: 12 }}
                       accessibilityLabel={
                         message.saved ? "Unsave response" : "Save response"
                       }

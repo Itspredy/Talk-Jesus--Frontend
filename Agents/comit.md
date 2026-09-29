@@ -13,6 +13,12 @@
 
 ## History
 
+### Keep speaker and saved-heart tap areas separate — 2026-09-29
+
+- Narrowed only the facing sides of the two Chat reply buttons' invisible tap padding. Their visible spacing, saved-heart action, speaker action, and labels are unchanged; the tap areas no longer extend into one another across the seven-point gap.
+- Validation: source layout and the supplied browser screenshot show separate visible icons; focused syntax and lint checks passed. Physical iPhone tap behavior and appearance remain for owner review. The HTML preview needed no change because its buttons have no expanded tap areas.
+- Branch: `codex/chat-read-aloud`; dedicated PR remains to be opened. Do not merge without owner instruction.
+
 ### Pause read aloud while composing and resume at the same position — 2026-09-29
 
 - Focusing or editing the Chat message field now pauses an active spoken Jesus reply through `expo-speech`. The reply's button changes to a play icon with a Resume reading label; tapping it resumes the paused utterance from its current position. Starting a different reply still begins that reply from the start, and leaving the conversation still stops playback.

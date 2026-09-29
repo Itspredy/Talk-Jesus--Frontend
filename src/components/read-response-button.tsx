@@ -23,7 +23,7 @@ export function ReadResponseButton({
             : "Read response aloud"
       }
       accessibilityState={{ selected: speaking }}
-      hitSlop={10}
+      hitSlop={{ top: 10, bottom: 10, left: 10, right: 3 }}
       onPress={onPress}
       style={styles.hitArea}
     >
