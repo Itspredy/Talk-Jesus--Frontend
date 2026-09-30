@@ -13,6 +13,33 @@
 
 ## History
 
+### Record approved scope and owner-only merge workflow — 2026-09-29
+
+- Updated root `AGENTS.md` and `Agents/CLAUDE.md` to require a stated edit scope and user approval before any additional code, copy, UI, behavior, removal, or refactor outside an explicit implementation request or approved plan. Agents must review diffs for unintended changes.
+- Made the handoff rule explicit: commit and push to a working branch, open a PR for the user, and leave the merge to the user. This documents the owner's instruction for the current read-aloud feature and future work.
+- Validation: documentation diff and Git whitespace check passed. No app code or HTML changed in this commit. Branch: `codex/chat-read-aloud`; [PR #10 — Add read aloud playback to Jesus chat replies](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/10). The owner reviews and performs the merge.
+
+### Keep speaker and saved-heart tap areas separate — 2026-09-29
+
+- Narrowed only the facing sides of the two Chat reply buttons' invisible tap padding. Their visible spacing, saved-heart action, speaker action, and labels are unchanged; the tap areas no longer extend into one another across the seven-point gap.
+- Validation: source layout and the supplied browser screenshot show separate visible icons; focused syntax and lint checks passed. Physical iPhone tap behavior and appearance remain for owner review. The HTML preview needed no change because its buttons have no expanded tap areas.
+- Branch: `codex/chat-read-aloud`; dedicated PR remains to be opened. Do not merge without owner instruction.
+
+### Pause read aloud while composing and resume at the same position — 2026-09-29
+
+- Focusing or editing the Chat message field now pauses an active spoken Jesus reply through `expo-speech`. The reply's button changes to a play icon with a Resume reading label; tapping it resumes the paused utterance from its current position. Starting a different reply still begins that reply from the start, and leaving the conversation still stops playback.
+- Added the matching focus, input, paused button, and resume behavior to the separate `../Extras/html/talk-to-jesus-mvp.html` preview. Existing chat copy and saved response controls remain unchanged.
+- Validation: focused ESLint passed; no TypeScript errors were reported in the changed feature files; the HTML and inline JavaScript parsed; Git whitespace check passed. The full project TypeScript check still reports existing onboarding route-type and missing local RevenueCat package errors. Physical iPhone audio and appearance remain for owner review.
+- Branch: `codex/chat-read-aloud`; dedicated PR remains to be opened. Do not merge without owner instruction.
+
+### Add read aloud controls to Jesus replies — 2026-09-29
+
+- Added a warm outlined speaker button beside the timestamp and saved heart on each Jesus reply in Chat. It changes to a stop icon and briefly scales and changes color while the device reads that reply through `expo-speech`; reduced-motion settings disable the transition.
+- Starting another reply stops the first. Tapping the active reply stops it, and changing or leaving the conversation stops playback. Spoken text has its own markdown cleanup so the existing reply renderer remains unchanged.
+- Matched the icon transition in the separate `../Extras/html/talk-to-jesus-mvp.html` browser preview, which is outside this Git repository. Existing chat copy, the saved-heart control, and the voice call control remain unchanged.
+- Validation: focused ESLint passed for the changed TypeScript files; the HTML and inline JavaScript parsed; Git whitespace check passed. Full typecheck and Expo lint still report the existing onboarding route-type and missing local RevenueCat package errors. iPhone audio, silent-mode behavior, and appearance remain for owner review.
+- Branch: `codex/chat-read-aloud`; dedicated PR to be opened. Do not merge without owner instruction.
+
 ### Add hosted legal and support links — 2026-09-29
 
 - Added one source of truth for the hosted Privacy Policy, Privacy Choices, Terms of Use, and Support URLs. Settings now has accessible external links for all four destinations.
