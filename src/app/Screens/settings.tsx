@@ -158,24 +158,24 @@ export default function Settings() {
         <Row
           icon="activity"
           title="Jesus voice"
-          detail="Spoken replies · coming soon"
-          onPress={() => toast("Spoken replies are coming soon")}
+          detail="Voice selection · coming soon"
+          onPress={() => toast("Voice selection is coming soon. Tap a reply's speaker to listen now.")}
         >
           <Copy style={s.comingSoon}>Coming Soon</Copy>
         </Row>
         <Row
           icon="sliders"
           title="Voice speed"
-          detail="Coming soon"
-          onPress={() => toast("Spoken replies are coming soon")}
+          detail="Speed control · coming soon"
+          onPress={() => toast("Voice speed controls are coming soon. Tap a reply's speaker to listen now.")}
         >
           <Copy style={s.comingSoon}>Coming Soon</Copy>
         </Row>
         <Row
           icon="volume-2"
           title="Auto-play responses"
-          detail="Spoken replies · coming soon"
-          onPress={() => toast("Spoken replies are coming soon")}
+          detail="Automatic playback · coming soon"
+          onPress={() => toast("Auto-play is coming soon. Tap a reply's speaker to listen now.")}
         >
           <Copy style={s.comingSoon}>Coming Soon</Copy>
         </Row>
@@ -243,7 +243,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Privacy & AI transparency",
-              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. Apple and RevenueCat handle subscriptions and process purchase and anonymous customer identifiers. If the chat service is unavailable, your message remains available to retry. Photos, camera, voice notes and realtime calls are coming soon and request no permissions. Spoken replies and their voice preferences are also coming soon. This version communicates through text only. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
+              text: "Conversations, drafts, saved responses and preferences are stored on this device (browser storage in the web preview; SQLite on iOS). When you send a text message, that message and relevant recent conversation context are sent to the configured AI backend to generate a reply. Provider keys stay on the server. Apple and RevenueCat handle subscriptions and process purchase and anonymous customer identifiers. If the chat service is unavailable, your message remains available to retry. You send messages as text, and can tap the speaker on a Jesus reply to hear it read aloud by your device. Voice selection, speed controls, and auto-play are coming soon. Photos, camera, voice notes and realtime calls are also coming soon and request no permissions. AI replies are inspired by Biblical teachings, not literal messages from Jesus.",
             })
           }
         >

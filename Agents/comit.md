@@ -13,6 +13,13 @@
 
 ## History
 
+### Correct read-aloud availability copy — 2026-09-30
+
+- Updated Chat's status label, Settings voice-control descriptions and privacy explanation, and the Coming Soon audio card to distinguish the available tap-to-listen feature from future voice selection, speed control, auto-play, voice notes, and realtime calls. No speech behavior, purchase path, or privacy data flow changed.
+- Updated the matching Chat and Coming Soon copy in `../Extras/html/talk-to-jesus-mvp.html` locally. The HTML preview is outside this Git repository and is not part of the PR; its existing preview-only audio controls remain available.
+- Validation: focused ESLint passed for the three edited TSX files, the HTML inline script parsed, and `git diff --check` passed. Full TypeScript still reports the existing onboarding typed-route and locally missing RevenueCat-package errors. Phone presentation is for owner review.
+- Implementation commit: `8e8e924`. Branch: `codex/speech-copy-accuracy`; [PR #11 — Correct read-aloud availability copy](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/11) for owner merge into `main`.
+
 ### Record approved scope and owner-only merge workflow — 2026-09-29
 
 - Updated root `AGENTS.md` and `Agents/CLAUDE.md` to require a stated edit scope and user approval before any additional code, copy, UI, behavior, removal, or refactor outside an explicit implementation request or approved plan. Agents must review diffs for unintended changes.

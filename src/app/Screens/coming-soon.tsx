@@ -69,7 +69,8 @@ export default function ComingSoon() {
             A voice of comfort
           </Copy>
           <Copy style={s.body}>
-            Listen, speak, and choose a pace that feels right for you.
+            You can already listen to individual text replies in Chat. More
+            ways to listen and speak are on the way.
           </Copy>
           <View style={s.features}>
             <View style={s.row}>
@@ -78,11 +79,11 @@ export default function ComingSoon() {
             </View>
             <View style={s.row}>
               <Icon name="volume-2" color="#5f534a" />
-              <Copy style={s.feature}>Spoken replies and auto-play</Copy>
+              <Copy style={s.feature}>Automatic playback of replies</Copy>
             </View>
             <View style={s.row}>
               <Icon name="sliders" color="#5f534a" />
-              <Copy style={s.feature}>Jesus voice style and voice speed</Copy>
+              <Copy style={s.feature}>Voice selection and speed controls</Copy>
             </View>
           </View>
         </View>

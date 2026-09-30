@@ -263,7 +263,7 @@ export default function Chat() {
               }}
             />
             <Copy style={{ color: "#756b62", fontSize: 10 }}>
-              AI conversation · text only
+              AI text chat · tap to listen
             </Copy>
           </View>
         </View>
