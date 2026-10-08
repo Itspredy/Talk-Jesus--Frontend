@@ -13,6 +13,11 @@
 
 ## History
 
+### Record direct-paywall follow-up PR handoff — 2026-10-09
+
+- Linked implementation `7c301f6` and [PR #13 — Use the embedded paywall's Restore purchases option](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/13) on `codex/direct-hard-paywall` for owner review and merge. The change removes only the duplicate iOS restore action; scope and validation are documented below and in the PR.
+- Documentation-only handoff update. Validation: Git whitespace/diff review; app checks were not repeated. No merge or release performed.
+
 ### Use the embedded paywall's Restore purchases option — 2026-10-09
 
 - Removed the duplicate app-provided Restore purchases button and its unused restore handler from the iOS onboarding paywall. Screen 17 continues to load the RevenueCat offering directly, without a subscription-options selection screen; RevenueCat's existing restore control invokes the unchanged access-verifying completion callback.
