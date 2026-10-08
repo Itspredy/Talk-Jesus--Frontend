@@ -8,7 +8,7 @@ import {
   DMSans_700Bold,
 } from "@expo-google-fonts/dm-sans";
 import { LibreCaslonDisplay_400Regular } from "@expo-google-fonts/libre-caslon-display";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Platform,
@@ -19,11 +19,15 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import { initialize, useAppStore } from "@/state/app-store";
+import { commit, initialize, useAppStore } from "@/state/app-store";
 import { Copy, Button } from "@/components/ui";
 import { FeedbackProvider } from "@/components/feedback";
 import { colors } from "@/components/theme";
-import { initializeRevenueCat } from "@/services/revenuecat";
+import {
+  hasSubscriptionAccess,
+  initializeRevenueCat,
+} from "@/services/revenuecat";
+import { completePaidOnboarding } from "@/state/onboarding-access";
 
 function AppLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -34,6 +38,10 @@ function AppLayout() {
     LibreCaslonDisplay_400Regular,
   });
   const store = useAppStore();
+  const [onboardingReady, setOnboardingReady] = useState(false);
+  const [startupError, setStartupError] = useState<string | null>(null);
+  const [startupAttempt, setStartupAttempt] = useState(0);
+  const startupStarted = useRef(false);
   const path = usePathname();
   const inset = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -43,14 +51,58 @@ function AppLayout() {
     void initializeRevenueCat().catch(() => {});
   }, []);
   useEffect(() => {
+    if (!store.ready || startupStarted.current) return;
+    startupStarted.current = true;
+    // This runs once per cold launch, never on foreground/StoreKit events.
+    void initialize()
+      .then(async () => {
+        const { data } = store;
+        if (data.onboardingSeen || data.onboardingDraft.step !== 15) {
+          setOnboardingReady(true);
+          return;
+        }
+        if (await hasSubscriptionAccess()) {
+          await completePaidOnboarding();
+        } else {
+          await commit(
+            (current) => ({
+              ...current,
+              onboardingDraft: {
+                ...current.onboardingDraft,
+                step: 11,
+                benefitSeen: false,
+              },
+            }),
+            { optimistic: false },
+          );
+        }
+        setOnboardingReady(true);
+      })
+      .catch((cause) => {
+        setStartupError(
+          cause instanceof Error
+            ? cause.message
+            : "Your subscription could not be checked. Please try again.",
+        );
+      });
+  }, [store, startupAttempt]);
+  useEffect(() => {
     if (
       store.ready &&
+      fontsLoaded &&
+      onboardingReady &&
       !store.data.onboardingSeen &&
       path !== "/Screens/onboarding" &&
       !path.startsWith("/Screens/Onboarding")
     )
       router.replace("/Screens/Onboarding");
-  }, [store.ready, store.data.onboardingSeen, path]);
+  }, [
+    store.ready,
+    store.data.onboardingSeen,
+    fontsLoaded,
+    onboardingReady,
+    path,
+  ]);
   const desktop = Platform.OS === "web" && width > 500;
   return (
     <View
@@ -83,7 +135,7 @@ function AppLayout() {
               : "dark"
           }
         />
-        {!fontsLoaded || !store.ready ? (
+        {!fontsLoaded || !store.ready || !onboardingReady ? (
           <View
             style={{
               flex: 1,
@@ -93,12 +145,19 @@ function AppLayout() {
               gap: 16,
             }}
           >
-            {store.error || fontError ? (
+            {startupError || store.error || fontError ? (
               <>
-                <Copy selectable>{store.error ?? fontError?.message}</Copy>
+                <Copy selectable>
+                  {startupError ?? store.error ?? fontError?.message}
+                </Copy>
                 <Button
                   onPress={() => {
-                    void initialize();
+                    if (!store.ready) void initialize();
+                    else {
+                      setStartupError(null);
+                      startupStarted.current = false;
+                      setStartupAttempt((attempt) => attempt + 1);
+                    }
                   }}
                 >
                   Try again
@@ -116,7 +175,12 @@ function AppLayout() {
                 animation: "none",
                 contentStyle: { backgroundColor: colors.cream },
               }}
-            />
+            >
+              <Stack.Screen
+                name="Screens/Onboarding"
+                options={{ gestureEnabled: false }}
+              />
+            </Stack>
           </FeedbackProvider>
         )}
         {Platform.OS === "web" && (

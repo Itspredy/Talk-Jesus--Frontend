@@ -1,6 +1,10 @@
-import { Copy } from "@/components/ui";
+import { Button, Copy } from "@/components/ui";
 import { colors } from "@/components/theme";
-import { PaperCard, PreparationAnimation } from "@/components/onboarding-ui";
+import {
+  PaperCard,
+  PreparationAnimation,
+  PreparationRow,
+} from "@/components/onboarding-ui";
 import { Heading } from "@/components/onboarding/shared";
 import {
   OnboardingFlow,
@@ -8,7 +12,8 @@ import {
 } from "@/components/onboarding/flow";
 
 function ScreenContent() {
-  const { draft, name, prepared } = useOnboardingScreen();
+  const { draft, name, prepared, preparationError, retryPreparation } =
+    useOnboardingScreen();
   return (
     <>
       <Heading
@@ -29,12 +34,27 @@ function ScreenContent() {
         ["Your concern", draft.answers.pain],
         ["Your time", draft.answers.when],
         ["Your style", draft.answers.style],
-      ].map(([key, value]) => (
-        <Copy key={key} style={{ fontSize: 13, lineHeight: 27 }}>
-          <Copy style={{ color: colors.gold }}>✓ </Copy>
-          {key}: {value || "Flexible"}
-        </Copy>
+      ].map(([key, value], index) => (
+        <PreparationRow key={key} index={index} prepared={prepared}>
+          <Copy style={{ fontSize: 13, lineHeight: 27 }}>
+            <Copy style={{ color: colors.gold }}>✓ </Copy>
+            {key}: {value || "Flexible"}
+          </Copy>
+        </PreparationRow>
       ))}
+      {preparationError && (
+        <>
+          <Copy
+            accessibilityRole="alert"
+            style={{ color: "#a8443d", marginTop: 12 }}
+          >
+            {preparationError}
+          </Copy>
+          <Button secondary onPress={retryPreparation}>
+            Try again
+          </Button>
+        </>
+      )}
       <PaperCard style={{ marginTop: 22 }}>
         <Copy style={{ textAlign: "center", fontSize: 13, lineHeight: 20 }}>
           {prepared

@@ -52,19 +52,22 @@ export function createAppStore(dependencies: StoreDependencies) {
     })();
     return initialization;
   }
-  function commit(update: (data: AppData) => AppData): Promise<void> {
+  function commit(
+    update: (data: AppData) => AppData,
+    { optimistic = true }: { optimistic?: boolean } = {},
+  ): Promise<void> {
     if (clearing)
       return Promise.reject(
         new Error("Local data is being cleared. Please wait."),
       );
     const data = update(snapshot.data);
-    publish({ ...snapshot, data });
+    if (optimistic) publish({ ...snapshot, data });
     const value = JSON.stringify(data);
     const result = writes.then(() => writeState(value));
     writes = result.catch(() => undefined);
     return result.then(
       () => {
-        publish({ ...snapshot, error: null });
+        publish({ ...snapshot, ...(optimistic ? {} : { data }), error: null });
       },
       () => {
         publish({
