@@ -3,12 +3,14 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentType,
   type Dispatch,
   type SetStateAction,
 } from "react";
 import {
+  BackHandler,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -36,17 +38,21 @@ import {
 import {
   buildPlan,
   ONBOARDING_SCREEN_COUNT,
+  PLAN_PREPARATION_MS,
   onboardingQuestions,
   visibleStep,
 } from "@/state/onboarding-flow";
 import { routeForStep } from "@/state/onboarding-routes";
 import { InfoModal, Primary, TextAction } from "./shared";
+import { completePaidOnboarding } from "@/state/onboarding-access";
 
 type ScreenContext = {
   draft: OnboardingDraft;
   plan: OnboardingPlan;
   name: string;
   prepared: boolean;
+  preparationError: string | null;
+  retryPreparation: () => void;
   expanded: boolean;
   setExpanded: Dispatch<SetStateAction<boolean>>;
   answer: (field: keyof OnboardingAnswers, value: string) => void;
@@ -75,6 +81,9 @@ export function OnboardingFlow({
   const { toast } = useFeedback();
   const inset = useSafeAreaInsets();
   const [prepared, setPrepared] = useState(false);
+  const [preparationError, setPreparationError] = useState<string | null>(null);
+  const [preparationAttempt, setPreparationAttempt] = useState(0);
+  const preparationElapsed = useRef(false);
   const [busy, setBusy] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [modal, setModal] = useState<{
@@ -93,12 +102,19 @@ export function OnboardingFlow({
   const question = onboardingQuestions[draft.step];
   const [mountedStep] = useState(() => current);
   useEffect(() => {
+    if (screen !== 17) return;
+    const listener = BackHandler.addEventListener("hardwareBackPress", () => true);
+    return () => listener.remove();
+  }, [screen]);
+  useEffect(() => {
     if (screen !== mountedStep) router.replace(routeForStep(mountedStep));
   }, [screen, mountedStep]);
 
   useEffect(() => {
-    if (draft.step !== 10) return;
+    if (screen !== 11 || draft.step !== 10) return;
+    let active = true;
     const timer = setTimeout(() => {
+      preparationElapsed.current = true;
       void commit((d) => ({
         ...d,
         onboardingDraft: {
@@ -106,11 +122,20 @@ export function OnboardingFlow({
           plan: buildPlan(d.onboardingDraft.answers),
         },
       }))
-        .then(() => setPrepared(true))
-        .catch(() => toast("Your plan could not be saved. Please try again."));
-    }, 6000);
-    return () => clearTimeout(timer);
-  }, [draft.step, toast]);
+        .then(() => {
+          if (active) setPrepared(true);
+        })
+        .catch(() => {
+          if (active) {
+            setPreparationError("Your plan could not be saved. Please try again.");
+          }
+        });
+    }, preparationElapsed.current ? 0 : PLAN_PREPARATION_MS);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [screen, draft.step, preparationAttempt]);
 
   function save(update: (value: OnboardingDraft) => OnboardingDraft) {
     void commit((d) => ({
@@ -231,21 +256,8 @@ export function OnboardingFlow({
     if (busy) return;
     setBusy(true);
     try {
-      await commit((d) => ({
-        ...d,
-        onboardingSeen: true,
-        onboardingDraft: {
-          ...d.onboardingDraft,
-          plan: d.onboardingDraft.plan || buildPlan(d.onboardingDraft.answers),
-        },
-        settings: {
-          ...d.settings,
-          reminderTime: d.onboardingDraft.answers.time || "20:30",
-        },
-      }));
+      await completePaidOnboarding();
       router.replace("/Screens/Home");
-    } catch {
-      toast("Your introduction could not be saved. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -295,6 +307,11 @@ export function OnboardingFlow({
         plan,
         name,
         prepared,
+        preparationError,
+        retryPreparation: () => {
+          setPreparationError(null);
+          setPreparationAttempt((attempt) => attempt + 1);
+        },
         expanded,
         setExpanded,
         answer,
@@ -388,7 +405,9 @@ export function OnboardingFlow({
             {current} of {ONBOARDING_SCREEN_COUNT}
           </Copy>
         </View>}
-        <ScrollView
+        {screen === 17 ? (
+          <Content />
+        ) : <ScrollView
           key={`${draft.step}-${draft.benefitSeen}`}
           contentInsetAdjustmentBehavior="automatic"
           keyboardShouldPersistTaps="handled"
@@ -400,7 +419,7 @@ export function OnboardingFlow({
           }}
         >
           <Content />
-        </ScrollView>
+        </ScrollView>}
         {screen !== 17 && <View
           style={{
             paddingHorizontal: 23,

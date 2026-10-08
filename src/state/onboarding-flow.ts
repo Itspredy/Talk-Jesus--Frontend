@@ -114,6 +114,7 @@ export function buildPlan(a: OnboardingAnswers): OnboardingPlan {
 }
 
 export const ONBOARDING_SCREEN_COUNT = 17;
+export const PLAN_PREPARATION_MS = 4000;
 
 export function visibleStep(draft: OnboardingDraft): number {
   const step = Math.max(0, Math.min(15, draft.step));

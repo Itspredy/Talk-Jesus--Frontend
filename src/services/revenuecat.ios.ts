@@ -34,6 +34,19 @@ export function hasProEntitlement(customerInfo: CustomerInfo): boolean {
   return Boolean(customerInfo.entitlements.active[PRO_ENTITLEMENT]);
 }
 
+export async function hasSubscriptionAccess(): Promise<boolean> {
+  return hasProEntitlement(await getCustomerInfo());
+}
+
+export async function getOnboardingOffering() {
+  await initializeRevenueCat();
+  const offerings = await Purchases.getOfferings();
+  if (!offerings.current) {
+    throw new Error("The subscription offering is not available yet. Try again later.");
+  }
+  return offerings.current;
+}
+
 export type OnboardingPaywallResult = "access" | "dismissed";
 
 export async function presentOnboardingPaywall(): Promise<OnboardingPaywallResult> {

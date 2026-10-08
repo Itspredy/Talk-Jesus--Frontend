@@ -1,11 +1,13 @@
 import { useEffect, useState, type PropsWithChildren } from "react";
-import { AccessibilityInfo, Platform, StyleSheet, View } from "react-native";
+import { AccessibilityInfo, Platform, StyleSheet, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import Svg, { Circle, Path, Text as SvgText } from "react-native-svg";
 import Animated, {
   Easing,
   FadeIn,
+  ReduceMotion,
   cancelAnimation,
+  useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -14,7 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { art, colors, fonts } from "./theme";
 import { Copy } from "./ui";
-import { previewReply } from "@/state/onboarding-flow";
+import { PLAN_PREPARATION_MS, previewReply } from "@/state/onboarding-flow";
 
 const iconPaths: Record<string, string> = {
   "Find peace":
@@ -339,90 +341,181 @@ export function GraphIllustration() {
   );
 }
 
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const AnimatedPercentage = Animated.createAnimatedComponent(TextInput);
+const PREPARATION_CIRCUMFERENCE = 2 * Math.PI * 50;
+
 export function PreparationAnimation({ prepared }: { prepared: boolean }) {
   const reduceMotion = useReducedMotion();
   const turn = useSharedValue(0);
+  const pulse = useSharedValue(1);
   const progress = useSharedValue(0);
-  const [trackWidth, setTrackWidth] = useState(0);
   useEffect(() => {
-    if (reduceMotion) {
-      cancelAnimation(turn);
-      cancelAnimation(progress);
-      turn.set(0);
-      progress.set(prepared ? 1 : 0);
+    if (prepared) {
+      progress.set(1);
       return;
     }
-    if (prepared) {
-      cancelAnimation(turn);
+    progress.set(0);
+    progress.set(
+      withTiming(0.99, {
+        duration: PLAN_PREPARATION_MS,
+        easing: Easing.linear,
+        // Numeric progress remains informative when decorative motion is off.
+        reduceMotion: ReduceMotion.Never,
+      }),
+    );
+    return () => cancelAnimation(progress);
+  }, [prepared, progress]);
+  useEffect(() => {
+    if (reduceMotion || prepared) {
       turn.set(0);
-      progress.set(1);
+      pulse.set(1);
       return;
     }
     turn.set(
       withRepeat(
-        withTiming(360, { duration: 5000, easing: Easing.linear }),
+        withTiming(360, { duration: 16000, easing: Easing.linear }),
         -1,
         false,
       ),
     );
-    progress.set(
-      withTiming(1, {
-        duration: 6000,
-        easing: Easing.bezier(0.25, 0.1, 0.25, 1),
-      }),
+    pulse.set(
+      withRepeat(
+        withTiming(1.06, {
+          duration: 1000,
+          easing: Easing.bezier(0.77, 0, 0.175, 1),
+        }),
+        -1,
+        true,
+      ),
     );
     return () => {
       cancelAnimation(turn);
-      cancelAnimation(progress);
+      cancelAnimation(pulse);
     };
-  }, [prepared, reduceMotion, progress, turn]);
+  }, [prepared, reduceMotion, pulse, turn]);
   const sunStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${turn.get()}deg` }],
+    transform: [{ rotate: `${turn.get()}deg` }, { scale: pulse.get() }],
   }));
-  const barStyle = useAnimatedStyle(
-    () => ({
-      width: trackWidth * progress.get(),
-    }),
-    [trackWidth],
-  );
+  const ringProps = useAnimatedProps(() => ({
+    strokeDashoffset: PREPARATION_CIRCUMFERENCE * (1 - progress.get()),
+  }));
+  const percentageProps = useAnimatedProps(() => {
+    const text = `${Math.floor(progress.get() * 100)}%`;
+    return { text, defaultValue: text };
+  });
   return (
-    <View style={{ alignItems: "center", marginVertical: 25 }}>
-      <Animated.View style={sunStyle}>
-        <Svg width={50} height={50} viewBox="0 0 48 48" fill="none">
-          <Circle cx="24" cy="24" r="10" stroke={colors.gold} strokeWidth="2" />
-          <Path
-            d="M24 1v11m0 27v7M2 24h10m27 0h7M8.5 8.5l7.8 7.8m15.4 15.4 6 6m0-29.2-6 6m-15.4 15.4-7.8 7.8"
+    <View
+      accessibilityRole="progressbar"
+      accessibilityLabel={
+        prepared ? "Your plan is ready" : "Preparing your plan"
+      }
+      accessibilityValue={{
+        min: 0,
+        max: 100,
+        ...(prepared ? { now: 100 } : {}),
+        text: prepared ? "Complete" : "In progress",
+      }}
+      style={{ alignItems: "center", marginVertical: 25 }}
+    >
+      <View style={{ width: 116, height: 116 }}>
+        <Svg
+          width={116}
+          height={116}
+          viewBox="0 0 116 116"
+          style={{ transform: [{ rotate: "-90deg" }] }}
+        >
+          <Circle
+            cx={58}
+            cy={58}
+            r={50}
+            fill="none"
+            stroke="#e8ddca"
+            strokeWidth={4}
+          />
+          <AnimatedCircle
+            cx={58}
+            cy={58}
+            r={50}
+            fill="none"
             stroke={colors.gold}
-            strokeWidth="2"
+            strokeWidth={4}
             strokeLinecap="round"
+            strokeDasharray={`${PREPARATION_CIRCUMFERENCE} ${PREPARATION_CIRCUMFERENCE}`}
+            animatedProps={ringProps}
           />
         </Svg>
-      </Animated.View>
-      <View
-        onLayout={(event) => setTrackWidth(event.nativeEvent.layout.width)}
-        style={{
-          width: "100%",
-          height: 5,
-          backgroundColor: "#e8ddca",
-          borderRadius: 4,
-          marginTop: 24,
-          overflow: "hidden",
-        }}
-      >
         <Animated.View
-          style={[
-            {
-              position: "absolute",
-              left: 0,
-              top: 0,
-              height: 5,
-              backgroundColor: colors.gold,
-              borderRadius: 4,
-            },
-            barStyle,
-          ]}
-        />
+          style={[{ position: "absolute", left: 33, top: 33 }, sunStyle]}
+        >
+          <Svg width={50} height={50} viewBox="0 0 48 48" fill="none">
+            <Circle
+              cx="24"
+              cy="24"
+              r="10"
+              stroke={colors.gold}
+              strokeWidth="2"
+            />
+            <Path
+              d="M24 1v11m0 27v7M2 24h10m27 0h7M8.5 8.5l7.8 7.8m15.4 15.4 6 6m0-29.2-6 6m-15.4 15.4-7.8 7.8"
+              stroke={colors.gold}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </Svg>
+        </Animated.View>
       </View>
+      <AnimatedPercentage
+        accessible={false}
+        editable={false}
+        caretHidden
+        defaultValue="0%"
+        underlineColorAndroid="transparent"
+        animatedProps={percentageProps}
+        style={{
+          fontFamily: fonts.display,
+          fontSize: 30,
+          color: colors.gold,
+          textAlign: "center",
+          width: 100,
+          padding: 0,
+          marginTop: 12,
+        }}
+      />
+    </View>
+  );
+}
+
+export function PreparationRow({
+  index,
+  prepared,
+  children,
+}: PropsWithChildren<{ index: number; prepared: boolean }>) {
+  const reduceMotion = useReducedMotion();
+  const [visible, setVisible] = useState(prepared);
+  useEffect(() => {
+    if (prepared) return;
+    const timer = setTimeout(
+      () => setVisible(true),
+      (PLAN_PREPARATION_MS / 4) * index,
+    );
+    return () => clearTimeout(timer);
+  }, [index, prepared]);
+  // Reserve each row's space so staged reveals never shift the layout.
+  const shown = visible || prepared;
+  return (
+    <View
+      style={{ minHeight: 27 }}
+      accessibilityElementsHidden={!shown}
+      importantForAccessibility={shown ? "auto" : "no-hide-descendants"}
+    >
+      <Animated.View
+        key={shown ? "revealed" : "waiting"}
+        entering={shown && !reduceMotion ? FadeIn.duration(200) : undefined}
+        style={{ opacity: shown ? 1 : 0 }}
+      >
+        {children}
+      </Animated.View>
     </View>
   );
 }
