@@ -13,6 +13,11 @@
 
 ## History
 
+### Record onboarding paywall PR handoff — 2026-10-09
+
+- Recorded implementation commit `c2a643d` and [PR #12 — Enforce the onboarding paywall and animate plan preparation](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/12) on `codex/hard-onboarding-paywall` for owner review and merge.
+- This commit only updates the delivery log. The implementation, validation results, native-only scope, pending device checks, and blocked RevenueCat dashboard follow-up are detailed below and in the PR. Validation: documentation diff/whitespace review; no app checks repeated.
+
 ### Enforce the onboarding paywall and animate plan preparation — 2026-10-09
 
 - Replaced screen 17's dismissible RevenueCat sheet with the current offering embedded full screen. Active `talkjesus_pro` access is verified before onboarding completion; cancellation, dismissal, purchase/restore errors, and missing access keep the gate locked. Restore, Terms, Privacy, Support, and retry states remain available. Swipe/back dismissal is blocked.
@@ -21,7 +26,7 @@
 - Scope: native Main App only, as explicitly approved; the older HTML demo remains unchanged. Existing RevenueCat design, packages, prices, and unrelated copy are preserved. No dependency manifest or lockfile changes.
 - Validation: changed-file TypeScript syntax parsing and focused ESLint passed. Full TypeScript reports 11 existing generated onboarding-route type errors; an in-memory check of unchanged HEAD with the same local dependencies confirms the same 11 errors. Phone appearance, animation timing on device, StoreKit purchases/restores, and cold-launch behavior remain for owner testing.
 - RevenueCat dashboard: browser access failed twice with "Unable to load browser request-header policy"; dashboard-configured close components could not be inspected or removed. The app ignores dismissal as an access grant and remounts the embedded paywall. Remove any close component in the active RevenueCat paywall design before release.
-- Branch: `codex/hard-onboarding-paywall`; PR for owner review and merge. No merge or release performed.
+- Implementation commit: `c2a643d`. Branch: `codex/hard-onboarding-paywall`; [PR #12](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/12) for owner review and merge. No merge or release performed.
 
 ### Correct read-aloud availability copy — 2026-09-30
 
