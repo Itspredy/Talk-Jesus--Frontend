@@ -13,7 +13,7 @@ export function PaywallFooter({
 }: {
   busy: boolean;
   error: string | null;
-  onRestore: () => void;
+  onRestore?: () => void;
   onRetry: () => void;
   onError: (message: string) => void;
 }) {
@@ -41,26 +41,28 @@ export function PaywallFooter({
           </Button>
         </>
       )}
-      <Pressable
-        accessibilityRole="button"
-        disabled={busy}
-        onPress={onRestore}
-        style={{
-          minHeight: 44,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Copy
+      {onRestore && (
+        <Pressable
+          accessibilityRole="button"
+          disabled={busy}
+          onPress={onRestore}
           style={{
-            color: colors.blueDark,
-            fontSize: 13,
-            opacity: busy ? 0.5 : 1,
+            minHeight: 44,
+            justifyContent: "center",
+            alignItems: "center",
           }}
         >
-          Restore purchases
-        </Copy>
-      </Pressable>
+          <Copy
+            style={{
+              color: colors.blueDark,
+              fontSize: 13,
+              opacity: busy ? 0.5 : 1,
+            }}
+          >
+            Restore purchases
+          </Copy>
+        </Pressable>
+      )}
       <View
         style={{
           flexDirection: "row",

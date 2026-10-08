@@ -13,6 +13,14 @@
 
 ## History
 
+### Use the embedded paywall's Restore purchases option — 2026-10-09
+
+- Removed the duplicate app-provided Restore purchases button and its unused restore handler from the iOS onboarding paywall. Screen 17 continues to load the RevenueCat offering directly, without a subscription-options selection screen; RevenueCat's existing restore control invokes the unchanged access-verifying completion callback.
+- Made `PaywallFooter.onRestore` optional and render the separate restore button only when a callback is provided. Unsupported-platform fallback screens keep their existing callback and restore button. Errors, Retry, Terms, Privacy, Support, purchase/restore callbacks, entitlement checks, dismissal blocking, and cold-launch return to screen 12 are preserved.
+- Scope: `src/components/onboarding-paywall.ios.tsx` and `src/components/paywall-footer.tsx` only, plus this required log. The plan animation, HTML files, RevenueCat dashboard design, dependencies, and other app screens are unchanged.
+- Validation: both edited TSX files parsed without syntax errors; focused ESLint and Git whitespace checks passed. Full TypeScript still reports the same 11 known generated onboarding-route errors, with none in the changed files. Phone presentation and actual StoreKit restore remain for owner testing; the built-in Restore control is present per the owner's confirmation.
+- PR #12 was already merged. This follow-up uses `codex/direct-hard-paywall` from current `origin/main` (`3b6d63f`) and a new PR for owner review; no merge or release performed.
+
 ### Record onboarding paywall PR handoff — 2026-10-09
 
 - Recorded implementation commit `c2a643d` and [PR #12 — Enforce the onboarding paywall and animate plan preparation](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/12) on `codex/hard-onboarding-paywall` for owner review and merge.

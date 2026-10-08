@@ -5,7 +5,6 @@ import type { PurchasesOffering } from "react-native-purchases";
 import {
   getOnboardingOffering,
   hasSubscriptionAccess,
-  restoreSubscription,
 } from "@/services/revenuecat";
 import { PaywallFooter } from "./paywall-footer";
 import { colors } from "./theme";
@@ -70,17 +69,6 @@ export function OnboardingPaywall({
 
   function verifyAccess() {
     void run(async () => {
-      if (mounted.current) await continueRef.current();
-    });
-  }
-
-  function restore() {
-    void run(async () => {
-      if (!(await restoreSubscription())) {
-        throw new Error(
-          "No active subscription was found for this Apple Account.",
-        );
-      }
       if (mounted.current) await continueRef.current();
     });
   }
@@ -158,7 +146,6 @@ export function OnboardingPaywall({
       <PaywallFooter
         busy={busy}
         error={error}
-        onRestore={restore}
         onRetry={() => void load()}
         onError={setError}
       />
