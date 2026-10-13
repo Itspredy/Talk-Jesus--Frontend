@@ -38,6 +38,12 @@ export async function hasSubscriptionAccess(): Promise<boolean> {
   return hasProEntitlement(await getCustomerInfo());
 }
 
+export function subscribeCustomerInfo(listener: (active: boolean) => void): () => void {
+  const callback = (info: CustomerInfo) => listener(hasProEntitlement(info));
+  Purchases.addCustomerInfoUpdateListener(callback);
+  return () => { Purchases.removeCustomerInfoUpdateListener(callback); };
+}
+
 export async function getOnboardingOffering() {
   await initializeRevenueCat();
   const offerings = await Purchases.getOfferings();

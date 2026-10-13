@@ -56,7 +56,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "test:chat-api": "node --experimental-strip-types src/services/chat-api.test.mjs"
+    "test:chat-api": "bun test src/services/chat-api.test.mjs",
+    "eas-build-pre-install": "node scripts/check-release-config.cjs"
   },
   "private": true,
   "packageManager": "bun@1.3.14"

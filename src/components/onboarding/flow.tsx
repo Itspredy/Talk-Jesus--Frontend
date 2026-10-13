@@ -21,9 +21,8 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
 import { router } from "expo-router";
-import { File, Paths } from "expo-file-system";
-import * as Notifications from "expo-notifications";
 import * as Sharing from "expo-sharing";
+import { startingPathFile, clearStartingPathExport } from "@/services/export-cache";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Copy } from "@/components/ui";
 import { art, colors } from "@/components/theme";
@@ -189,18 +188,6 @@ export function OnboardingFlow({
       toast("Choose a valid prayer time.");
       return;
     }
-    if (draft.step === 9 && Platform.OS === "ios") {
-      setBusy(true);
-      try {
-        await Notifications.requestPermissionsAsync({
-          ios: { allowAlert: true, allowBadge: false, allowSound: false },
-        });
-      } catch {
-        toast("Notification permission could not be requested. You can still continue.");
-      } finally {
-        setBusy(false);
-      }
-    }
     if (draft.step < 14) void go(draft.step + 1);
   }
   async function skip() {
@@ -284,18 +271,19 @@ export function OnboardingFlow({
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } else {
-        const file = new File(Paths.cache, "my-reflection-starting-path.json");
-        file.create({ overwrite: true });
-        file.write(contents);
+        startingPathFile.create({ overwrite: true });
+        startingPathFile.write(contents);
         if (!(await Sharing.isAvailableAsync()))
           throw new Error("Sharing is unavailable");
-        await Sharing.shareAsync(file.uri, {
+        await Sharing.shareAsync(startingPathFile.uri, {
           mimeType: "application/json",
           dialogTitle: "Save my starting path",
         });
       }
     } catch {
       toast("Your starting path could not be saved. Please try again.");
+    } finally {
+      if (Platform.OS !== "web") clearStartingPathExport();
     }
   }
   const nextDisabled = !!question && !draft.answers[question.field];

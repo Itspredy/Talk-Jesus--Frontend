@@ -1,3 +1,5 @@
+import { secureChatBody } from "./chat-session";
+
 export type ChatRole = "user" | "jesus";
 
 export type ChatContextMessage = {
@@ -18,8 +20,9 @@ export type ChatReply = {
 export type ApiHealth = {
   requestId: string;
   ok: true;
+  ready: boolean;
   environment: string;
-  provider: "groq" | "mock";
+  provider: "groq" | "unavailable";
   model: string | null;
 };
 
@@ -37,7 +40,13 @@ export type ChatErrorCode =
   | "provider_unavailable"
   | "temporarily_unavailable"
   | "not_found"
+  | "subscription_required"
+  | "session_expired"
+  | "invalid_assertion"
+  | "entitlement_unavailable"
+  | "unknown_key"
   | "unknown_error";
+const development = typeof __DEV__ !== "undefined" && __DEV__;
 
 export class ChatApiError extends Error {
   readonly code: ChatErrorCode;
@@ -65,6 +74,7 @@ type ChatClientOptions = {
   installationId: string;
   apiBaseUrl?: string;
   fetchImpl?: typeof fetch;
+  secureBody?: typeof secureChatBody;
 };
 
 type ChatRequestOptions = {
@@ -86,6 +96,9 @@ function normalizeBaseUrl(value: string | undefined): string {
       retryable: false,
     });
   }
+  if (!development && /staging/i.test(new URL(baseUrl).hostname)) {
+    throw new ChatApiError({ code: "temporarily_unavailable", message: "The release chat service points to staging.", status: 0, retryable: false });
+  }
   return baseUrl;
 }
 
@@ -99,6 +112,7 @@ function asChatErrorCode(value: string | undefined): ChatErrorCode {
     "message_too_long", "body_too_large", "coming_soon", "rate_limited",
     "provider_rate_limited", "provider_timeout", "provider_unavailable",
     "temporarily_unavailable", "not_found", "unknown_error",
+    "subscription_required", "session_expired", "invalid_assertion", "entitlement_unavailable", "unknown_key",
   ];
   return knownCodes.includes(value as ChatErrorCode) ? value as ChatErrorCode : "unknown_error";
 }
@@ -161,6 +175,12 @@ export function createChatClient(options: ChatClientOptions) {
       });
     }
 
+    let secure: Awaited<ReturnType<typeof secureChatBody>>;
+    try { secure = await (options.secureBody ?? secureChatBody)(message, context, requestOptions.idempotencyKey); }
+    catch (error) {
+      const code = error && typeof error === "object" && "code" in error && typeof error.code === "string" ? asChatErrorCode(error.code) : "temporarily_unavailable";
+      throw new ChatApiError({ code, message: error instanceof Error ? error.message : "Secure chat is unavailable. Please retry.", status: 0, retryable: true });
+    }
     let response: Response;
     try {
       response = await fetcher(`${baseUrl}/api/v1/chat`, {
@@ -168,10 +188,10 @@ export function createChatClient(options: ChatClientOptions) {
         signal: requestOptions.signal,
         headers: {
           "Content-Type": "application/json",
-          "X-Installation-Id": options.installationId,
+          Authorization: `Bearer ${secure.token}`,
           "Idempotency-Key": requestOptions.idempotencyKey,
         },
-        body: JSON.stringify({ message, messages: context, modality: "text" }),
+        body: JSON.stringify(secure.body),
       });
     } catch (error) {
       if (error instanceof ChatApiError) throw error;
@@ -210,6 +230,10 @@ export function createChatClient(options: ChatClientOptions) {
         status: response.status,
         retryable: true,
       });
+    }
+
+    if (!development && payload.provider === "mock") {
+      throw new ChatApiError({ code: "invalid_response", message: "The chat service returned a test reply. Your message is saved for retry.", status: response.status, retryable: true });
     }
 
     return { ...payload, model: payload.model ?? null } as ChatReply;

@@ -61,12 +61,14 @@ export function createAppStore(dependencies: StoreDependencies) {
         new Error("Local data is being cleared. Please wait."),
       );
     const data = update(snapshot.data);
+    const consentChanged = snapshot.data.aiConsent?.acceptedAt !== data.aiConsent?.acceptedAt;
     if (optimistic) publish({ ...snapshot, data });
     const value = JSON.stringify(data);
     const result = writes.then(() => writeState(value));
     writes = result.catch(() => undefined);
     return result.then(
       () => {
+        if (consentChanged) contentEpoch += 1;
         publish({ ...snapshot, ...(optimistic ? {} : { data }), error: null });
       },
       () => {
@@ -162,6 +164,7 @@ export function createAppStore(dependencies: StoreDependencies) {
     scenario?: string,
   ) {
     if (sending.has(id) || (!text.trim() && !media && !retryId)) return;
+    if (snapshot.data.aiConsent?.version !== 1) throw new Error("Agree to AI sharing before sending. Your draft is saved.");
     sending.add(id);
     const epoch = contentEpoch;
     const conversation = snapshot.data.conversations.find(

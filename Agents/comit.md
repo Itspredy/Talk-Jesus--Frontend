@@ -13,6 +13,14 @@
 
 ## History
 
+### Extra all the fixxes — 2026-10-14
+
+- Added persisted, versioned AI-sharing consent before the first paid chat send. The dialog names Cloudflare, Groq, recent context, the anonymous purchase identifier, and AI limitations; declining keeps the draft unsent. Settings can withdraw permission and block later sends or retries. Chat now offers a selected-reply report through the existing support email after explicit confirmation.
+- Added subscription checks at launch, foreground return, customer-info updates, and paid sends. Expired or revoked access blocks new replies while preserving local conversations, Settings, Restore, and renewal. Added a signed App Attest session client for the backend's new authenticated chat protocol and rejected mock replies in release builds. The earlier unmerged embedded-paywall Restore-control change from PR #13 is included in this branch.
+- Removed the premature onboarding notification permission request, repaired SQLite initialization retry and the legacy onboarding Retry action, and cleaned up only the app-owned temporary export after sharing, at startup, and when clearing local data. Set the production API URL and added a production build guard against staging or local endpoints; refreshed subscription setup documentation.
+- Updated the separate local HTML preview, privacy/support pages, and audit reports for consent, reporting, and the implemented behavior. These files are outside this Git repository and are not part of the frontend PR.
+- Validation: consolidated syntax, lint, type, backend tests, Worker bundle, and frontend API tests are recorded in the PR description. Signed iPhone App Attest, StoreKit/RevenueCat, deployed Worker with D1/secrets, live Groq, and App Review remain release checks. This PR is for owner review; no merge or deployment was performed.
+
 ### Record direct-paywall follow-up PR handoff — 2026-10-09
 
 - Linked implementation `7c301f6` and [PR #13 — Use the embedded paywall's Restore purchases option](https://github.com/Itspredy/Talk-Jesus--Frontend/pull/13) on `codex/direct-hard-paywall` for owner review and merge. The change removes only the duplicate iOS restore action; scope and validation are documented below and in the PR.

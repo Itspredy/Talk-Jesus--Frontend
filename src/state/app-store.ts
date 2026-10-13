@@ -2,6 +2,8 @@ import { useSyncExternalStore } from "react";
 import { readState, writeState } from "@/platform/storage";
 import { createAppStore } from "./store-core";
 import { ChatApiError, createChatClient } from "@/services/chat-api";
+import { requireSubscriptionAccess } from "./subscription-access";
+import { clearStartingPathExport } from "@/services/export-cache";
 function fixtureReply(text: string) {
   if (/pray|prayer/i.test(text))
     return "Prayer can begin simply. Tell me what is on your heart, and we can take one gentle step together.";
@@ -15,6 +17,7 @@ const store = createAppStore({
   writeState,
   reply: async ({ message, conversation, installationId, scenario }) => {
     if (!__DEV__ || process.env.EXPO_PUBLIC_CHAT_MODE !== "fixture") {
+      await requireSubscriptionAccess();
       const client = createChatClient({ installationId });
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 30000);
@@ -70,9 +73,13 @@ export const {
   startNewConversation,
   setDraft,
   toggleHeart,
-  clearLocalData,
+  clearLocalData: clearStoreData,
   send,
 } = store;
+export async function clearLocalData() {
+  await clearStoreData();
+  clearStartingPathExport();
+}
 export function useAppStore() {
   return useSyncExternalStore(
     store.subscribe,

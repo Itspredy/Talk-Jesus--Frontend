@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { ChatApiError, createChatClient } from "./chat-api.ts";
 
-const baseOptions = { apiBaseUrl: "https://api.example.test/", installationId: "installation-test" };
+const baseOptions = { apiBaseUrl: "https://api.example.test/", installationId: "installation-test", secureBody: async (message, messages, requestKey) => ({ token: "signed-session", body: { message, messages, modality: "text", requestKey } }) };
 
 test("sends text to the versioned API without exposing a provider secret", async () => {
   let sentUrl = "";
@@ -20,13 +20,14 @@ test("sends text to the versioned API without exposing a provider secret", async
 
   assert.equal(sentUrl, "https://api.example.test/api/v1/chat");
   assert.equal(reply.reply, "A calm reply.");
-  assert.equal(sentOptions.headers["X-Installation-Id"], "installation-test");
+  assert.equal(sentOptions.headers["X-Installation-Id"], undefined);
   assert.equal(sentOptions.headers["Idempotency-Key"], "send-1");
-  assert.equal(sentOptions.headers.Authorization, undefined);
+  assert.equal(sentOptions.headers.Authorization, "Bearer signed-session");
   assert.deepEqual(JSON.parse(sentOptions.body), {
     message: "I feel worried.",
     messages: [{ sender: "user", text: "Hello" }],
     modality: "text",
+    requestKey: "send-1",
   });
 });
 
@@ -39,7 +40,7 @@ test("keeps retry identity stable when the caller retries a failed send", async 
       keys.push(options.headers["Idempotency-Key"]);
       attempt += 1;
       if (attempt === 1) throw new TypeError("offline");
-      return Response.json({ requestId: "req-2", provider: "mock", model: null, reply: "Try again gently.", retryable: false });
+      return Response.json({ requestId: "req-2", provider: "groq", model: "test", reply: "Try again gently.", retryable: false });
     },
   });
 
@@ -88,4 +89,12 @@ test("health check returns safe service status", async () => {
   });
 
   assert.equal((await client.getHealth()).environment, "staging");
+});
+
+test("release client refuses mock replies", async () => {
+  const client = createChatClient({
+    ...baseOptions,
+    fetchImpl: async () => Response.json({ requestId: "mock", provider: "mock", model: null, reply: "Canned text", retryable: false }),
+  });
+  await assert.rejects(client.sendText("Hello", [], { idempotencyKey: "mock-check" }), { code: "invalid_response" });
 });
