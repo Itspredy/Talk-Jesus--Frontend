@@ -11,6 +11,7 @@ export default function OnboardingEntry() {
   const { data } = useAppStore();
   const started = useRef(false);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (started.current) return;
@@ -29,7 +30,7 @@ export default function OnboardingEntry() {
     }))
       .then(() => router.replace(routeForStep(1)))
       .catch(() => setFailed(true));
-  }, [data.onboardingSeen, data.onboardingDraft]);
+  }, [data.onboardingSeen, data.onboardingDraft, attempt]);
 
   if (!failed) return null;
   return (
@@ -49,6 +50,7 @@ export default function OnboardingEntry() {
         onPress={() => {
           started.current = false;
           setFailed(false);
+          setAttempt(value => value + 1);
         }}
         style={{ padding: 16 }}
       >

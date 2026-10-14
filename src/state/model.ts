@@ -55,6 +55,7 @@ export const initialOnboardingDraft = (): OnboardingDraft => ({
 });
 export type AppData = {
   version: 1;
+  aiConsent?: { version: 1; acceptedAt: number } | null;
   installationId: string;
   onboardingSeen: boolean;
   onboardingDraft: OnboardingDraft;
@@ -67,6 +68,7 @@ export const newId = () =>
   `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 export const initialData = (): AppData => ({
   version: 1,
+  aiConsent: null,
   installationId: newId(),
   onboardingSeen: false,
   onboardingDraft: initialOnboardingDraft(),
@@ -111,6 +113,7 @@ export function restoreData(raw: string): AppData {
       "Saved data could not be read. Your stored copy has not been changed.",
     );
   const draft = data.onboardingDraft;
+  data.aiConsent = data.aiConsent?.version === 1 && Number.isFinite(data.aiConsent.acceptedAt) ? data.aiConsent : null;
   data.onboardingDraft = {
     step: Number.isInteger(draft?.step)
       ? Math.max(0, Math.min(15, draft.step))

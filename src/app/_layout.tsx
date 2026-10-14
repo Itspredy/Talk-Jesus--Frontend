@@ -11,6 +11,7 @@ import { LibreCaslonDisplay_400Regular } from "@expo-google-fonts/libre-caslon-d
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  AppState,
   Platform,
   View,
   useWindowDimensions,
@@ -23,10 +24,9 @@ import { commit, initialize, useAppStore } from "@/state/app-store";
 import { Copy, Button } from "@/components/ui";
 import { FeedbackProvider } from "@/components/feedback";
 import { colors } from "@/components/theme";
-import {
-  hasSubscriptionAccess,
-  initializeRevenueCat,
-} from "@/services/revenuecat";
+import { hasSubscriptionAccess, initializeRevenueCat, subscribeCustomerInfo } from "@/services/revenuecat";
+import { refreshSubscriptionAccess, setSubscriptionAccess } from "@/state/subscription-access";
+import { clearStartingPathExport } from "@/services/export-cache";
 import { completePaidOnboarding } from "@/state/onboarding-access";
 
 function AppLayout() {
@@ -47,8 +47,13 @@ function AppLayout() {
   const { width, height } = useWindowDimensions();
   useEffect(() => {
     void initialize();
+    if (Platform.OS === "ios") { try { clearStartingPathExport(); } catch { /* Retry cleanup on clear or next launch. */ } }
     // The onboarding paywall displays a retryable error if configuration fails.
     void initializeRevenueCat().catch(() => {});
+    void refreshSubscriptionAccess();
+    const listener = AppState.addEventListener("change", state => { if (state === "active") void refreshSubscriptionAccess(); });
+    const unsubscribe = subscribeCustomerInfo(setSubscriptionAccess);
+    return () => { listener.remove(); unsubscribe(); };
   }, []);
   useEffect(() => {
     if (!store.ready || startupStarted.current) return;

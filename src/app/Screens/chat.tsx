@@ -3,6 +3,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  Linking,
   ScrollView,
   TextInput,
   View,
@@ -19,6 +20,7 @@ import { Avatar, Copy, IconButton, Scene, Button } from "@/components/ui";
 import { useFeedback } from "@/components/feedback";
 import {
   openConversation,
+  commit,
   send,
   setDraft,
   startNewConversation,
@@ -29,6 +31,9 @@ import { WebStatus } from "@/components/web-status";
 import { AssistantText } from "@/components/assistant-text";
 import { ReadResponseButton } from "@/components/read-response-button";
 import { spokenTextFromMarkdown } from "@/components/spoken-text";
+import { useSubscriptionAccess, refreshSubscriptionAccess } from "@/state/subscription-access";
+import { presentOnboardingPaywall } from "@/services/revenuecat";
+import { legalLinks, openLegalLink } from "@/services/legal-links";
 
 const suggestions = [
   "It’s hard to pray",
@@ -43,6 +48,7 @@ export default function Chat() {
       ? parameters._verify
       : undefined;
   const { data, error } = useAppStore();
+  const access = useSubscriptionAccess();
   const { show, toast } = useFeedback();
   const inset = useSafeAreaInsets();
   const scroll = useRef<ScrollView>(null);
@@ -175,8 +181,24 @@ export default function Chat() {
       }
     }
   }
-  async function submit(text = thread?.draft ?? "", retryId?: string) {
+  async function submit(text = thread?.draft ?? "", retryId?: string, consentAccepted = false) {
     if (!thread || busy || pending) return;
+    if (data.aiConsent?.version !== 1 && !consentAccepted) {
+      if (!retryId && thread.draft !== text) {
+        try { await setDraft(thread.id, text); }
+        catch { toast("Your draft could not be saved. Nothing was sent."); return; }
+      }
+      show({
+        title: "Before we talk",
+        text: "Your message and relevant recent conversation context go through our Cloudflare backend to Groq for an AI reply. An anonymous purchase ID and secure app-session information are used to check access. Replies are AI-generated, not literal messages from Jesus or professional advice. You can withdraw permission in Settings; earlier processing cannot be retracted. Your draft stays on this device if you choose Not now.",
+        actions: [
+          { label: "Agree and send", run: () => { void commit(current => ({ ...current, aiConsent: { version: 1, acceptedAt: Date.now() } }), { optimistic: false }).then(() => submit(text, retryId, true)).catch(() => toast("Your choice could not be saved. Nothing was sent.")); } },
+          { label: "Read Privacy Policy", run: () => { void openLegalLink(legalLinks.privacy); } },
+          { label: "Not now", run: () => undefined },
+        ],
+      });
+      return;
+    }
     const originId = thread.id;
     setBusyThreads((current) => new Set(current).add(originId));
     try {
@@ -194,6 +216,24 @@ export default function Chat() {
         return next;
       });
     }
+  }
+  function reportResponse(reply: string) {
+    show({
+      title: "Report this response",
+      text: "Choose what seems wrong. Only this response and your chosen reason will be placed in an email to support. Your other messages are not included.",
+      actions: ["Unsafe or harmful advice", "Inaccurate scripture or religious claim", "Offensive content", "Something else"].map(reason => ({
+        label: reason,
+        run: () => show({
+          title: "Share this response with support?",
+          text: `Reason: ${reason}\n\nSelected response: ${reply}\n\nYour email app will open so you can review and send the report.`,
+          confirm: { label: "Open email", run: () => {
+            const subject = encodeURIComponent("Talk to Jesus response report");
+            const body = encodeURIComponent(`Reason: ${reason}\n\nSelected AI response:\n${reply}`);
+            void Linking.openURL(`mailto:vkmedia03@gmail.com?subject=${subject}&body=${body}`).catch(() => toast("Email could not be opened. Use Support in Settings."));
+          } },
+        }),
+      })),
+    });
   }
   async function newThread() {
     try {
@@ -327,6 +367,13 @@ export default function Chat() {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
       >
+        {access !== "active" && !(__DEV__ && process.env.EXPO_PUBLIC_CHAT_MODE === "fixture") && (
+          <View style={{ padding: 12, backgroundColor: colors.paper, gap: 7 }}>
+            <Copy>{access === "expired" ? "Your subscription needs renewal or Restore before new AI replies. Your history stays here." : access === "error" ? "Subscription check is unavailable. Your history stays here; try again." : "Checking your subscription…"}</Copy>
+            {access === "expired" && <Button secondary onPress={() => { void presentOnboardingPaywall().then(() => refreshSubscriptionAccess()).catch(cause => toast(cause instanceof Error ? cause.message : "Purchase options are unavailable.")); }}>Renew or Restore</Button>}
+            {access === "error" && <Button secondary onPress={() => { void refreshSubscriptionAccess(); }}>Retry access check</Button>}
+          </View>
+        )}
         <ScrollView
           ref={scroll}
           keyboardShouldPersistTaps="handled"
@@ -414,6 +461,11 @@ export default function Chat() {
                         void toggleReadResponse(message.id, message.text);
                       }}
                     />
+                  )}
+                  {message.sender === "jesus" && !!message.text.trim() && (
+                    <Pressable accessibilityRole="button" accessibilityLabel="Report response" onPress={() => reportResponse(message.text)} style={{ paddingHorizontal: 5, paddingVertical: 3 }}>
+                      <Copy style={{ fontSize: 9, color: colors.soft, textDecorationLine: "underline" }}>Report</Copy>
+                    </Pressable>
                   )}
                   {message.sender === "user" ? (
                     <Copy style={{ color: colors.blueDark, fontSize: 9 }}>

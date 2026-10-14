@@ -19,6 +19,7 @@ import { clearLocalData, commit, useAppStore } from "@/state/app-store";
 import type { Settings as Preferences } from "@/state/model";
 import { openCustomerCenter } from "@/services/revenuecat";
 import { legalLinks, openLegalLink } from "@/services/legal-links";
+import { clearSession } from "@/services/chat-session";
 
 function Row({
   icon,
@@ -224,6 +225,23 @@ export default function Settings() {
         </Row>
         <Copy style={s.label}>ABOUT & PRIVACY</Copy>
         <Row
+          icon="shield"
+          title="AI sharing permission"
+          detail={data.aiConsent?.version === 1 ? "Agreed · tap to withdraw for future sends" : "Not agreed · asked before your first send"}
+          onPress={() => {
+            if (data.aiConsent?.version !== 1) { toast("You can choose to agree when you next send a message."); return; }
+            show({
+              title: "Withdraw AI sharing permission?",
+              text: "Future AI sends and retries will stop until you agree again. Local history stays available. Messages already processed cannot be retracted.",
+              confirm: { label: "Withdraw", run: () => {
+                void commit(current => ({ ...current, aiConsent: null, conversations: current.conversations.map(thread => ({ ...thread, messages: thread.messages.map(message => message.status === "pending" ? { ...message, status: "failed" as const, retryable: true, error: "AI sharing permission was withdrawn. Agree again before retrying." } : message) })) }), { optimistic: false })
+                  .then(() => { clearSession(); toast("AI sharing permission withdrawn"); })
+                  .catch(() => toast("Your choice could not be saved. Please retry."));
+              } },
+            });
+          }}
+        ><Icon name="chevron-right" size={17} /></Row>
+        <Row
           icon="star"
           title="Replay introduction"
           detail="View the first-run experience"
@@ -272,7 +290,7 @@ export default function Settings() {
           onPress={() =>
             show({
               title: "Clear local conversations?",
-              text: "This removes conversations, drafts, saved responses and the saved verse preference, and resets settings on this device. It does not retract text already sent to the AI backend. This cannot be undone.",
+              text: "This removes conversations, drafts, saved responses, AI permission, the saved verse preference, settings and the app-owned temporary export on this device. Copies saved outside the app remain. It does not retract text already processed by the AI backend or cancel Apple billing. This cannot be undone.",
               confirm: {
                 label: "Clear now",
                 run: () => {

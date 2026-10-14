@@ -8,6 +8,7 @@ export async function initializeRevenueCat(): Promise<void> {}
 export async function hasSubscriptionAccess(): Promise<boolean> {
   throw new Error("Subscriptions are available in the iPhone app.");
 }
+export function subscribeCustomerInfo(_listener: (active: boolean) => void): () => void { return () => undefined; }
 
 export async function getOnboardingOffering(): Promise<PurchasesOffering> {
   throw new Error("Subscriptions are available in the iPhone app.");
