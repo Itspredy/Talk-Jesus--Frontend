@@ -97,7 +97,7 @@ function AppLayout() {
       fontsLoaded &&
       onboardingReady &&
       !store.data.onboardingSeen &&
-      path !== "/Screens/onboarding" &&
+      path !== "/Screens/onboarding-legacy" &&
       !path.startsWith("/Screens/Onboarding")
     )
       router.replace("/Screens/Onboarding");
@@ -134,7 +134,7 @@ function AppLayout() {
         <StatusBar
           style={
             path === "/Screens/Home" ||
-            path === "/Screens/onboarding" ||
+            path === "/Screens/onboarding-legacy" ||
             path.startsWith("/Screens/Onboarding")
               ? "light"
               : "dark"

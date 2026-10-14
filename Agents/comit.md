@@ -13,6 +13,12 @@
 
 ## History
 
+### Fix Windows onboarding route generation — 2026-10-15
+
+- Renamed the legacy `Screens/onboarding` compatibility screen to `Screens/onboarding-legacy` and added an Expo Router redirect from its old path. This removes the case-only collision with the numbered `Screens/Onboarding/` directory while retaining links created by earlier builds.
+- Updated the root onboarding guard and status bar handling for the renamed compatibility route. No onboarding screen copy or layout changed; the HTML demo does not need a parallel edit.
+- Validation: regenerated Expo Router types, TypeScript `--noEmit` and Expo lint passed. A signed iPhone deep-link check remains for the owner before release. This PR is for owner review; no merge or release was performed.
+
 ### Extra all the fixxes — 2026-10-14
 
 - Added persisted, versioned AI-sharing consent before the first paid chat send. The dialog names Cloudflare, Groq, recent context, the anonymous purchase identifier, and AI limitations; declining keeps the draft unsent. Settings can withdraw permission and block later sends or retries. Chat now offers a selected-reply report through the existing support email after explicit confirmation.
