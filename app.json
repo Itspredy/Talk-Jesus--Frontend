@@ -28,7 +28,17 @@
       "favicon": "./assets/app/jesus-avatar-01-golden.png"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "redirects": [
+            {
+              "source": "/Screens/onboarding",
+              "destination": "/Screens/onboarding-legacy"
+            }
+          ]
+        }
+      ],
       [
         "expo-splash-screen",
         {
