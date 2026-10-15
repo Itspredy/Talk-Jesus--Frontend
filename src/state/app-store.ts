@@ -74,11 +74,17 @@ export const {
   setDraft,
   toggleHeart,
   clearLocalData: clearStoreData,
+  deleteGuestProfile: deleteStoreGuestProfile,
   send,
 } = store;
 export async function clearLocalData() {
   await clearStoreData();
   clearStartingPathExport();
+}
+export async function deleteGuestProfile() {
+  await deleteStoreGuestProfile();
+  try { clearStartingPathExport(); return true; }
+  catch { return false; } // Startup cleanup will retry this app-owned cache file.
 }
 export function useAppStore() {
   return useSyncExternalStore(

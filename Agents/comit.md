@@ -13,6 +13,12 @@
 
 ## History
 
+### Delete local guest profile and restart onboarding — 2026-10-15
+
+- Added a confirmed Settings action that clears locally saved conversations, drafts, responses, onboarding answers, preferences, AI-sharing consent, and the app-owned temporary export, then returns to the first onboarding screen. The existing Clear local conversations action still keeps onboarding completed.
+- Invalidated in-flight replies through the existing store reset, cleared the in-memory chat session and saved App Attest key reference, and updated Settings copy to distinguish local guest data from Apple billing and the anonymous RevenueCat purchase record. The RevenueCat record is deliberately retained for this MVP scope.
+- Validation: `npx tsc --noEmit` passed. A signed iPhone check of deletion, onboarding restart, active subscription, and Restore remains with the owner; no backend deployment or PR merge was performed.
+
 ### Fix Windows onboarding route generation — 2026-10-15
 
 - Renamed the legacy `Screens/onboarding` compatibility screen to `Screens/onboarding-legacy` and added an Expo Router redirect from its old path. This removes the case-only collision with the numbered `Screens/Onboarding/` directory while retaining links created by earlier builds.

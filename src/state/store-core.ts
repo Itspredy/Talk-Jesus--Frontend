@@ -133,14 +133,14 @@ export function createAppStore(dependencies: StoreDependencies) {
   }
   const sending = new Set<string>();
   let contentEpoch = 0;
-  async function clearLocalData() {
+  async function resetLocalData(onboardingSeen: boolean) {
     if (clearing) throw new Error("Local data is already being cleared.");
     clearing = true;
     // Invalidate pending replies before replacing the saved state.
     contentEpoch += 1;
     try {
       await writes;
-      const data = { ...initialData(), onboardingSeen: true };
+      const data = { ...initialData(), onboardingSeen };
       await writeState(JSON.stringify(data));
       publish({ data, ready: true, error: null });
     } catch (error) {
@@ -156,6 +156,8 @@ export function createAppStore(dependencies: StoreDependencies) {
       clearing = false;
     }
   }
+  function clearLocalData() { return resetLocalData(true); }
+  function deleteGuestProfile() { return resetLocalData(false); }
   async function send(
     id: string,
     text: string,
@@ -283,6 +285,7 @@ export function createAppStore(dependencies: StoreDependencies) {
     setDraft,
     toggleHeart,
     clearLocalData,
+    deleteGuestProfile,
     send,
     getSnapshot: () => snapshot,
     subscribe: (listener: () => void) => {

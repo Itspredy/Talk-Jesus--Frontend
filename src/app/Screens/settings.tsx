@@ -15,11 +15,12 @@ import { WebStatus } from "@/components/web-status";
 import { SettingsTheme } from "@/components/settings-theme";
 import { colors, fonts } from "@/components/theme";
 import { useFeedback } from "@/components/feedback";
-import { clearLocalData, commit, useAppStore } from "@/state/app-store";
+import { clearLocalData, commit, deleteGuestProfile, useAppStore } from "@/state/app-store";
 import type { Settings as Preferences } from "@/state/model";
 import { openCustomerCenter } from "@/services/revenuecat";
 import { legalLinks, openLegalLink } from "@/services/legal-links";
 import { clearSession } from "@/services/chat-session";
+import appAttest from "@/services/app-attest";
 
 function Row({
   icon,
@@ -151,7 +152,7 @@ export default function Settings() {
               marginTop: 4,
             }}
           >
-            No account for the MVP. Conversations stay local unless you send a
+            No sign-in needed. Conversations stay local unless you send a
             message through your configured AI backend.
           </Copy>
         </LinearGradient>
@@ -308,6 +309,29 @@ export default function Settings() {
           }
         >
           Clear local conversations
+        </Button>
+        <Button
+          secondary
+          icon="trash-2"
+          style={{ marginTop: 12 }}
+          textStyle={{ color: "#b13b34" }}
+          onPress={() => show({
+            title: "Delete guest profile on this device?",
+            text: "This permanently removes your local conversations, drafts, saved responses, onboarding answers, preferences, AI sharing choice, and temporary export. You will return to the beginning of onboarding. Your anonymous RevenueCat purchase record and Apple subscription are not deleted; Apple billing continues until you cancel it in your Apple account. You can restore a purchase later. Copies you shared outside the app and text already processed by the AI service cannot be pulled back.",
+            confirm: { label: "Delete and restart", run: () => {
+              void deleteGuestProfile()
+                .then((exportRemoved) => {
+                  clearSession();
+                  appAttest.clearKeyId();
+                  setTime("08:00");
+                  router.replace("/Screens/Onboarding");
+                  toast(exportRemoved ? "Guest profile deleted from this device" : "Profile deleted. Temporary export cleanup will retry on next launch.");
+                })
+                .catch(() => toast("Guest profile could not be fully deleted. Please try again."));
+            } },
+          })}
+        >
+          Delete guest profile and restart
         </Button>
         {error && (
           <Copy
