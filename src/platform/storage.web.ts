@@ -5,3 +5,6 @@ export async function readState(): Promise<string | null> {
 export async function writeState(value: string): Promise<void> {
   localStorage.setItem(key, value);
 }
+export async function deleteState(): Promise<void> {
+  localStorage.removeItem(key);
+}

@@ -18,6 +18,10 @@ async function setup(reply) {
       if (fail) throw new Error("Storage denied");
       saved = value;
     },
+    deleteState: async () => {
+      if (fail) throw new Error("Storage denied");
+      saved = null;
+    },
     reply,
   });
   await store.initialize();

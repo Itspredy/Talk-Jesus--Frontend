@@ -13,6 +13,7 @@ import {
 export type StoreDependencies = {
   readState: () => Promise<string | null>;
   writeState: (value: string) => Promise<void>;
+  deleteState: () => Promise<void>;
   reply: (request: {
     message: Message;
     conversation: Conversation;
@@ -21,7 +22,7 @@ export type StoreDependencies = {
   }) => Promise<string>;
 };
 export function createAppStore(dependencies: StoreDependencies) {
-  const { readState, writeState } = dependencies;
+  const { readState, writeState, deleteState } = dependencies;
   type Snapshot = { data: AppData; ready: boolean; error: string | null };
   let snapshot: Snapshot = { data: initialData(), ready: false, error: null };
   const listeners = new Set<() => void>();
@@ -133,15 +134,16 @@ export function createAppStore(dependencies: StoreDependencies) {
   }
   const sending = new Set<string>();
   let contentEpoch = 0;
-  async function clearLocalData() {
+  async function resetLocalData(onboardingSeen: boolean, deletePersisted = false) {
     if (clearing) throw new Error("Local data is already being cleared.");
     clearing = true;
     // Invalidate pending replies before replacing the saved state.
     contentEpoch += 1;
     try {
       await writes;
-      const data = { ...initialData(), onboardingSeen: true };
-      await writeState(JSON.stringify(data));
+      const data = { ...initialData(), onboardingSeen };
+      if (deletePersisted) await deleteState();
+      else await writeState(JSON.stringify(data));
       publish({ data, ready: true, error: null });
     } catch (error) {
       // Failed deletion must keep the user's existing content visible.
@@ -149,13 +151,17 @@ export function createAppStore(dependencies: StoreDependencies) {
         ...snapshot,
         data: restoreData(JSON.stringify(snapshot.data)),
         error:
-          "Local data could not be cleared. Your content is still available.",
+          deletePersisted
+            ? "Guest profile could not be fully deleted. Please try again."
+            : "Local data could not be cleared. Your content is still available.",
       });
       throw error;
     } finally {
       clearing = false;
     }
   }
+  function clearLocalData() { return resetLocalData(true); }
+  function deleteGuestProfile() { return resetLocalData(false, true); }
   async function send(
     id: string,
     text: string,
@@ -283,6 +289,7 @@ export function createAppStore(dependencies: StoreDependencies) {
     setDraft,
     toggleHeart,
     clearLocalData,
+    deleteGuestProfile,
     send,
     getSnapshot: () => snapshot,
     subscribe: (listener: () => void) => {
