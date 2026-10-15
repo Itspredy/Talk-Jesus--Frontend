@@ -315,8 +315,7 @@ export default function Settings() {
           style={{ marginTop: 12 }}
           textStyle={{ color: "#b13b34" }}
           onPress={() => show({
-            title: "Delete guest profile on this device?",
-            text: "This permanently removes your local conversations, drafts, saved responses, onboarding answers, preferences, AI sharing choice, and temporary export. You will return to the beginning of onboarding. Your anonymous RevenueCat purchase record and Apple subscription are not deleted; Apple billing continues until you cancel it in your Apple account. You can restore a purchase later. Copies you shared outside the app and text already processed by the AI service cannot be pulled back.",
+            title: "Are you sure?",
             confirm: { label: "Delete and restart", run: () => {
               void deleteGuestProfile()
                 .then(() => {
@@ -328,7 +327,7 @@ export default function Settings() {
             } },
           })}
         >
-          Delete guest profile and restart
+          Delete your account
         </Button>
         {error && (
           <Copy
