@@ -13,6 +13,12 @@
 
 ## History
 
+### Remove the legacy onboarding entry screen — 2026-10-15
+
+- Removed `src/app/Screens/onboarding-legacy.tsx` at the owner's request. The normal `Screens/Onboarding` entry and its 17 numbered screens remain; previously saved links to the removed compatibility route are no longer supported.
+- The separate local draft native-link rewrite is excluded from this PR because it points to the removed route. No paywall, purchase, Restore, or HTML preview behavior was changed.
+- Validation: `bunx tsc --noEmit` and `bunx expo lint` passed. The owner will check navigation in the signed iPhone build; no device behavior or release is claimed from these checks.
+
 ### Remove the on-device guest database during profile deletion — 2026-10-15
 
 - The confirmed Delete guest profile action now removes the app-owned temporary export, closes and deletes the SQLite database, clears the in-memory chat session and saved App Attest key reference, then restarts onboarding with a fresh local profile. A failed cleanup reports an error instead of claiming full deletion.
