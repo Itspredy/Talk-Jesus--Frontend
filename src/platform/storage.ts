@@ -35,3 +35,10 @@ export async function writeState(value: string): Promise<void> {
     value,
   );
 }
+
+export async function deleteState(): Promise<void> {
+  const connection = await db();
+  await connection.closeAsync();
+  database = undefined;
+  await SQLite.deleteDatabaseAsync("talk-to-jesus.db");
+}

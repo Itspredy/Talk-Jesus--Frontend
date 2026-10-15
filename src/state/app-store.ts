@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from "react";
-import { readState, writeState } from "@/platform/storage";
+import { deleteState, readState, writeState } from "@/platform/storage";
 import { createAppStore } from "./store-core";
 import { ChatApiError, createChatClient } from "@/services/chat-api";
 import { requireSubscriptionAccess } from "./subscription-access";
 import { clearStartingPathExport } from "@/services/export-cache";
+import { clearSession } from "@/services/chat-session";
+import appAttest from "@/services/app-attest";
 function fixtureReply(text: string) {
   if (/pray|prayer/i.test(text))
     return "Prayer can begin simply. Tell me what is on your heart, and we can take one gentle step together.";
@@ -15,6 +17,7 @@ const failedFixtureKeys = new Set<string>();
 const store = createAppStore({
   readState,
   writeState,
+  deleteState,
   reply: async ({ message, conversation, installationId, scenario }) => {
     if (!__DEV__ || process.env.EXPO_PUBLIC_CHAT_MODE !== "fixture") {
       await requireSubscriptionAccess();
@@ -82,9 +85,10 @@ export async function clearLocalData() {
   clearStartingPathExport();
 }
 export async function deleteGuestProfile() {
+  clearStartingPathExport();
   await deleteStoreGuestProfile();
-  try { clearStartingPathExport(); return true; }
-  catch { return false; } // Startup cleanup will retry this app-owned cache file.
+  clearSession();
+  appAttest.clearKeyId();
 }
 export function useAppStore() {
   return useSyncExternalStore(

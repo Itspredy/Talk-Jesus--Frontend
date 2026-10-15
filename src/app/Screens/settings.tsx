@@ -20,7 +20,6 @@ import type { Settings as Preferences } from "@/state/model";
 import { openCustomerCenter } from "@/services/revenuecat";
 import { legalLinks, openLegalLink } from "@/services/legal-links";
 import { clearSession } from "@/services/chat-session";
-import appAttest from "@/services/app-attest";
 
 function Row({
   icon,
@@ -320,12 +319,10 @@ export default function Settings() {
             text: "This permanently removes your local conversations, drafts, saved responses, onboarding answers, preferences, AI sharing choice, and temporary export. You will return to the beginning of onboarding. Your anonymous RevenueCat purchase record and Apple subscription are not deleted; Apple billing continues until you cancel it in your Apple account. You can restore a purchase later. Copies you shared outside the app and text already processed by the AI service cannot be pulled back.",
             confirm: { label: "Delete and restart", run: () => {
               void deleteGuestProfile()
-                .then((exportRemoved) => {
-                  clearSession();
-                  appAttest.clearKeyId();
+                .then(() => {
                   setTime("08:00");
                   router.replace("/Screens/Onboarding");
-                  toast(exportRemoved ? "Guest profile deleted from this device" : "Profile deleted. Temporary export cleanup will retry on next launch.");
+                  toast("Guest profile deleted from this device");
                 })
                 .catch(() => toast("Guest profile could not be fully deleted. Please try again."));
             } },

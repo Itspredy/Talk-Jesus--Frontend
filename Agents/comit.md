@@ -13,6 +13,12 @@
 
 ## History
 
+### Remove the on-device guest database during profile deletion — 2026-10-15
+
+- The confirmed Delete guest profile action now removes the app-owned temporary export, closes and deletes the SQLite database, clears the in-memory chat session and saved App Attest key reference, then restarts onboarding with a fresh local profile. A failed cleanup reports an error instead of claiming full deletion.
+- The separate Clear local conversations action remains unchanged. Apple billing and the RevenueCat customer record remain outside this on-device scope.
+- Validation: `npx tsc --noEmit` passed; the owner will check deletion and restart on a signed iPhone. No device behavior or remote customer deletion is claimed from this source check.
+
 ### Delete local guest profile and restart onboarding — 2026-10-15
 
 - Added a confirmed Settings action that clears locally saved conversations, drafts, responses, onboarding answers, preferences, AI-sharing consent, and the app-owned temporary export, then returns to the first onboarding screen. The existing Clear local conversations action still keeps onboarding completed.
