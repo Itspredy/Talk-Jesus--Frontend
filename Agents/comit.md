@@ -13,6 +13,11 @@
 
 ## History
 
+### Rename the local deletion action in Settings — 2026-10-16
+
+- Changed the red Settings button label to “Delete your account” and simplified its confirmation to “Are you sure?”. The deletion flow, onboarding restart, backend, and subscription behavior are unchanged.
+- The browser preview has no corresponding account-deletion button to rename. Validation: `bunx tsc --noEmit` passed in the main checkout; the owner will check appearance on iPhone.
+
 ### Remove the legacy onboarding entry screen — 2026-10-15
 
 - Removed `src/app/Screens/onboarding-legacy.tsx` at the owner's request. The normal `Screens/Onboarding` entry and its 17 numbered screens remain; previously saved links to the removed compatibility route are no longer supported.
